@@ -1,0 +1,58 @@
+services:
+  # 1. PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: football-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: football
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - football-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d football"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. ASP.NET Core Backend (uses existing root Dockerfile)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: football-backend
+    restart: unless-stopped
+    ports:
+      - "7057:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=host.docker.internal;Port=5432;Database=football;Username=postgres;Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+    networks:
+      - football-network
+
+  # 3. React Frontend with Nginx (mirroring render.yaml static + proxy rewrites)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: football-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    networks:
+      - football-network
+
+volumes:
+  postgres-data:
+
+networks:
+  football-network:
+    driver: bridge
