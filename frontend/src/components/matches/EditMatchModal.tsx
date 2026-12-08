@@ -40,16 +40,22 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 	const theme = useTheme();
 	const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 	const { data: match } = useGetMatchByIdQuery(matchId ?? 0, { skip: !matchId });
-	const { data: setsData } = useGetSetsQuery(matchId ?? 0, { skip: !matchId });
-	const { data: matchPlayers } = useGetMatchPlayersQuery(matchId ?? 0, { skip: !matchId });
+	const { data: setsData, refetch: refetchSets } = useGetSetsQuery(matchId ?? 0, { skip: !matchId });
+	const { data: matchPlayers, refetch: refetchMatchPlayers } = useGetMatchPlayersQuery(matchId ?? 0, { skip: !matchId });
 	const [updateMatchWithDetails] = useUpdateMatchWithDetailsMutation();
-	const { data: BlackTeamPlayers } = useGetTeamMembersQuery(2);
-	const { data: WhiteTeamPlayers } = useGetTeamMembersQuery(1);
+	const firstTeamId = match?.firstTeamId ?? 0;
+	const secondTeamId = match?.secondTeamId ?? 0;
+	const { data: firstTeamPlayers } = useGetTeamMembersQuery(firstTeamId, { skip: !firstTeamId });
+	const { data: secondTeamPlayers } = useGetTeamMembersQuery(secondTeamId, { skip: !secondTeamId });
 
-	const MatchBlackTeamPlayerIds =
-		matchPlayers && matchPlayers.filter((player) => player.teamId === 2).map((player) => player.playerId);
-	const MatchWhiteTeamPlayerIds =
-		matchPlayers && matchPlayers.filter((player) => player.teamId === 1).map((player) => player.playerId);
+	const matchFirstTeamPlayerIds =
+		matchPlayers && firstTeamId
+			? matchPlayers.filter((player) => player.teamId === firstTeamId).map((player) => player.playerId)
+			: [];
+	const matchSecondTeamPlayerIds =
+		matchPlayers && secondTeamId
+			? matchPlayers.filter((player) => player.teamId === secondTeamId).map((player) => player.playerId)
+			: [];
 
 	const [date, setDate] = useState<string>("");
 	const [countsForStandings, setCountsForStandings] = useState<boolean>(true);
@@ -74,9 +80,9 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 				}))
 			);
 		}
-		if (matchPlayers) {
-			setFirstTeamPlayerIds(MatchWhiteTeamPlayerIds ?? []);
-			setSecondTeamPlayerIds(MatchBlackTeamPlayerIds ?? []);
+		if (match && matchPlayers) {
+			setFirstTeamPlayerIds(matchFirstTeamPlayerIds);
+			setSecondTeamPlayerIds(matchSecondTeamPlayerIds);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [match, setsData, matchPlayers, open]);
@@ -104,15 +110,15 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 	};
 
 	const handleSelectAllFirstTeam = () => {
-		if (WhiteTeamPlayers === undefined) return;
-		setFirstTeamPlayerIds(WhiteTeamPlayers.map((m) => m.playerId));
+		if (firstTeamPlayers === undefined) return;
+		setFirstTeamPlayerIds(firstTeamPlayers.map((m) => m.playerId));
 	};
 
 	const handleClearFirstTeam = () => setFirstTeamPlayerIds([]);
 
 	const handleSelectAllSecondTeam = () => {
-		if (BlackTeamPlayers === undefined) return;
-		setSecondTeamPlayerIds(BlackTeamPlayers.map((m) => m.playerId));
+		if (secondTeamPlayers === undefined) return;
+		setSecondTeamPlayerIds(secondTeamPlayers.map((m) => m.playerId));
 	};
 	const handleClearSecondTeam = () => setSecondTeamPlayerIds([]);
 
@@ -134,6 +140,8 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 				firstTeamPlayerIds,
 				secondTeamPlayerIds,
 			}).unwrap();
+			refetchSets();
+			refetchMatchPlayers();
 			onClose();
 		} catch (err: unknown) {
 			const apiError = err as { data?: { message?: string } };
@@ -145,6 +153,14 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 			<DialogTitle>Uredi utakmicu</DialogTitle>
 			<DialogContent dividers>
 				<Stack spacing={3}>
+					<TextField
+						label="Sezona"
+						value={match?.seasonName ?? ""}
+						fullWidth
+						disabled
+						slotProps={{ input: { readOnly: true }, inputLabel: { shrink: true } }}
+					/>
+
 					<TextField
 						label="Datum"
 						type="date"
@@ -254,9 +270,9 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 									</Button>
 								</Box>
 							</Stack>
-							{WhiteTeamPlayers && (
+							{firstTeamPlayers && (
 								<Box>
-									{WhiteTeamPlayers.map((member) => (
+									{firstTeamPlayers.map((member) => (
 										<FormControlLabel
 											key={member.id}
 											control={
@@ -290,9 +306,9 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 									</Button>
 								</Box>
 							</Stack>
-							{BlackTeamPlayers && (
+							{secondTeamPlayers && (
 								<Box>
-									{BlackTeamPlayers.map((member) => (
+									{secondTeamPlayers.map((member) => (
 										<FormControlLabel
 											key={member.id}
 											control={
