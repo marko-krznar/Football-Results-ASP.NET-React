@@ -5,6 +5,8 @@ import {
 	getSeasonLeaderOrWinner,
 	getNextMatchDate,
 	formatSeasonDuration,
+	isSeasonActive,
+	getActiveSeasonId,
 } from "../../src/utils/seasonUtils";
 import type { Match } from "../../src/redux/api/matchesApi";
 import type { Season } from "../../src/redux/api/seasonsApi";
@@ -98,5 +100,42 @@ describe("seasonUtils", () => {
 		} as Season;
 
 		expect(formatSeasonDuration(season)).toBe("01.09.2026. do 01.06.2027.");
+	});
+
+	it("isSeasonActive checks whether reference date is within season start and end dates", () => {
+		const autumnSeason = {
+			id: 1,
+			name: "Jesen 2026",
+			startDate: "2026-09-01",
+			endDate: "2026-11-30",
+		} as Season;
+
+		expect(isSeasonActive(autumnSeason, dayjs("2026-09-01"))).toBe(true);
+		expect(isSeasonActive(autumnSeason, dayjs("2026-10-15"))).toBe(true);
+		expect(isSeasonActive(autumnSeason, dayjs("2026-11-30"))).toBe(true);
+		expect(isSeasonActive(autumnSeason, dayjs("2026-08-31"))).toBe(false);
+		expect(isSeasonActive(autumnSeason, dayjs("2026-12-10"))).toBe(false);
+	});
+
+	it("getActiveSeasonId returns active season id or null when no season is active", () => {
+		const seasons = [
+			{
+				id: 1,
+				name: "Jesen 2026",
+				startDate: "2026-09-01",
+				endDate: "2026-11-30",
+			},
+			{
+				id: 2,
+				name: "Proljeće 2027",
+				startDate: "2027-03-01",
+				endDate: "2027-06-01",
+			},
+		] as Season[];
+
+		expect(getActiveSeasonId(seasons, dayjs("2026-10-15"))).toBe(1);
+		expect(getActiveSeasonId(seasons, dayjs("2026-12-10"))).toBeNull();
+		expect(getActiveSeasonId([], dayjs("2026-12-10"))).toBeNull();
+		expect(getActiveSeasonId(undefined, dayjs("2026-12-10"))).toBeNull();
 	});
 });

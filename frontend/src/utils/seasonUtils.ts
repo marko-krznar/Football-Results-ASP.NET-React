@@ -106,3 +106,22 @@ export function formatSeasonDuration(season: Season): string {
 	const end = dayjs(season.endDate).locale("hr").format("DD.MM.YYYY.");
 	return `${start} do ${end}`;
 }
+
+/**
+ * Returns true if the reference date falls within the season's startDate and endDate (inclusive by day).
+ */
+export function isSeasonActive(season: Season, referenceDate: dayjs.Dayjs = dayjs()): boolean {
+	return (
+		!referenceDate.isBefore(dayjs(season.startDate), "day") &&
+		!referenceDate.isAfter(dayjs(season.endDate), "day")
+	);
+}
+
+/**
+ * Returns the ID of the currently active season, or null if no season is active on the reference date.
+ */
+export function getActiveSeasonId(seasons?: Season[], referenceDate: dayjs.Dayjs = dayjs()): number | null {
+	if (!seasons || seasons.length === 0) return null;
+	const active = seasons.find((season) => isSeasonActive(season, referenceDate));
+	return active ? active.id : null;
+}

@@ -10,9 +10,9 @@ import {
 import dayjs from "dayjs";
 import { useGetSeasonsQuery } from "../redux/api/seasonsApi";
 import { useGetAllMatchesQuery, useGetMatchesQuery } from "../redux/api/matchesApi";
-import { getClosestSeasonId } from "../utils/getClosestSeasonIdUtils";
 import {
 	calculateSeasonStatsMap,
+	getActiveSeasonId,
 	getNextMatchDate,
 } from "../utils/seasonUtils";
 import SeasonMetricsOverview from "../components/seasons/SeasonMetricsOverview";
@@ -34,13 +34,12 @@ export default function Seasons() {
 	}, [rawMatches, displayMatches]);
 
 	const activeSeasonId = useMemo(() => {
-		if (!seasons || seasons.length === 0) return null;
-		return getClosestSeasonId(seasons);
+		return getActiveSeasonId(seasons);
 	}, [seasons]);
 
 	const activeSeason = useMemo(() => {
-		if (!seasons) return null;
-		return seasons.find((s) => s.id === activeSeasonId) ?? seasons[0] ?? null;
+		if (!seasons || activeSeasonId === null) return null;
+		return seasons.find((s) => s.id === activeSeasonId) ?? null;
 	}, [seasons, activeSeasonId]);
 
 	// Derive matches stats and season winners per season
