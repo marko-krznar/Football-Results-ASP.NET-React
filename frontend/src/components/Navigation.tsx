@@ -26,8 +26,7 @@ import { useGetSeasonsQuery } from "../redux/api/seasonsApi";
 import { useCurrentUser, useSelectedSeason } from "../redux/hooks";
 import { setSelectedSeasonId } from "../redux/seasonSlice";
 import { useDispatch } from "react-redux";
-import { useState, useEffect } from "react";
-import { getClosestSeasonId } from "../utils/getClosestSeasonIdUtils";
+import { useState } from "react";
 
 import NavigationLogo from "./navigation/NavigationLogo";
 import MainNav from "./navigation/MainNav";
@@ -47,14 +46,6 @@ export default function Navigation() {
 
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-
-	const closestSeason = seasons && getClosestSeasonId(seasons);
-
-	useEffect(() => {
-		if (closestSeason) {
-			dispatch(setSelectedSeasonId(closestSeason));
-		}
-	}, [closestSeason, dispatch]);
 
 	const handleLogoutConfirm = async () => {
 		try {
