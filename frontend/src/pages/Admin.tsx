@@ -29,13 +29,12 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useCurrentUser, useSelectedSeason } from "../redux/hooks";
 import { useGetSeasonsQuery } from "../redux/api/seasonsApi";
 import { useLogoutMutation, authApi } from "../redux/api/authApi";
 import { setSelectedSeasonId } from "../redux/seasonSlice";
-import { getClosestSeasonId } from "../utils/getClosestSeasonIdUtils";
 import LogoutModal from "../components/navigation/LogoutModal";
 
 // Admin tab components
@@ -82,14 +81,6 @@ export default function Admin() {
 	const { data: seasons } = useGetSeasonsQuery();
 	const selectedSeasonId = useSelectedSeason();
 	const [logout] = useLogoutMutation();
-
-	const closestSeason = seasons && getClosestSeasonId(seasons);
-
-	useEffect(() => {
-		if (!selectedSeasonId && closestSeason) {
-			dispatch(setSelectedSeasonId(closestSeason));
-		}
-	}, [selectedSeasonId, closestSeason, dispatch]);
 
 	const [seasonAnchorEl, setSeasonAnchorEl] = useState<null | HTMLElement>(null);
 	const [logoutModalOpen, setLogoutModalOpen] = useState(false);
