@@ -28,6 +28,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import GroupIcon from "@mui/icons-material/Group";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import AddIcon from "@mui/icons-material/Add";
+import AdminAddTeamTab from "./AdminAddTeamTab";
 import { useState } from "react";
 import { useGetTeamsQuery, useUpdateTeamMutation, type TeamNew } from "../../redux/api/teamsApi";
 import { useGetSeasonsQuery } from "../../redux/api/seasonsApi";
@@ -49,6 +50,7 @@ export default function AdminTeamsTab() {
 
 	// Global feedback
 	const [successMsg, setSuccessMsg] = useState("");
+	const [addTeamModalOpen, setAddTeamModalOpen] = useState(false);
 	const [formError, setFormError] = useState("");
 
 	// Edit Team Details State
@@ -161,17 +163,43 @@ export default function AdminTeamsTab() {
 	const availablePlayersToAdd = playersList?.filter((p) => !currentMemberPlayerIds.includes(p.id)) ?? [];
 
 	return (
-		<Stack spacing={3}>
-			<Box>
-				<Typography variant="h3" component="h2" gutterBottom>
-					Uređivanje ekipa i sastava
-				</Typography>
-				<Typography variant="body2" sx={{ color: "text.secondary" }}>
-					Popis registriranih ekipa s opcijom uređivanja kapetana i sastava igrača.
-				</Typography>
-			</Box>
+		<Stack spacing={3} sx={{ flex: 1, minHeight: 0 }}>
+			<Stack
+				direction={{ xs: "column", sm: "row" }}
+				alignItems={{ xs: "flex-start", sm: "center" }}
+				justifyContent="space-between"
+				spacing={2}
+				sx={{ flexShrink: 0 }}
+			>
+				<Box>
+					<Typography variant="h3" component="h2" gutterBottom>
+						Uređivanje ekipa i sastava
+					</Typography>
+					<Typography variant="body2" sx={{ color: "text.secondary" }}>
+						Popis registriranih ekipa s opcijom uređivanja kapetana i sastava igrača.
+					</Typography>
+				</Box>
 
-			<Card
+				<Button
+					variant="contained"
+					color="primary"
+					startIcon={<AddIcon />}
+					onClick={() => setAddTeamModalOpen(true)}
+					sx={{
+						borderRadius: "20px",
+						px: 2.5,
+						py: 1,
+						fontWeight: 600,
+						textTransform: "none",
+						whiteSpace: "nowrap",
+					}}
+				>
+					Novi tim
+				</Button>
+			</Stack>
+
+			<Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", pb: { xs: 2.5, md: 3.5 } }}>
+				<Card
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
@@ -416,6 +444,18 @@ export default function AdminTeamsTab() {
 				</DialogContent>
 				<DialogActions>
 					<Button onClick={handleCloseRosterModal} variant="outlined">
+						Zatvori
+					</Button>
+				</DialogActions>
+			</Dialog>
+			</Box>
+
+			<Dialog open={addTeamModalOpen} onClose={() => setAddTeamModalOpen(false)} fullWidth maxWidth="sm">
+				<DialogContent sx={{ pt: 3 }}>
+					<AdminAddTeamTab />
+				</DialogContent>
+				<DialogActions>
+					<Button onClick={() => setAddTeamModalOpen(false)} variant="outlined">
 						Zatvori
 					</Button>
 				</DialogActions>
