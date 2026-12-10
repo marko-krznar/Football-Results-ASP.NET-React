@@ -33,7 +33,27 @@ export const seasonsApi = createApi({
 			}),
 			invalidatesTags: ["Seasons"],
 		}),
+		updateSeason: builder.mutation<Season, { id: number } & CreateSeason>({
+			query: ({ id, ...body }) => ({
+				url: `seasons/${id}`,
+				method: "PUT",
+				body,
+			}),
+			invalidatesTags: ["Seasons"],
+		}),
+		deleteSeason: builder.mutation<void, number>({
+			query: (id) => ({
+				url: `seasons/${id}`,
+				method: "DELETE",
+			}),
+			invalidatesTags: ["Seasons"],
+		}),
 	}),
 });
 
-export const { useGetSeasonsQuery, useAddSeasonMutation } = seasonsApi;
+export const {
+	useGetSeasonsQuery,
+	useAddSeasonMutation,
+	useUpdateSeasonMutation,
+	useDeleteSeasonMutation,
+} = seasonsApi;

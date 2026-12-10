@@ -39,7 +39,6 @@ import LogoutModal from "../components/navigation/LogoutModal";
 
 // Admin tab components
 import AdminSeasonsTab from "../components/admin/AdminSeasonsTab";
-import AdminAddTeamTab from "../components/admin/AdminAddTeamTab";
 import AdminPlayersTab from "../components/admin/AdminPlayersTab";
 import AdminTeamsTab from "../components/admin/AdminTeamsTab";
 import AdminMatchesTab from "../components/admin/AdminMatchesTab";
@@ -106,7 +105,7 @@ export default function Admin() {
 	const selectedSeason = seasons?.find((s) => s.id === selectedSeasonId);
 
 	return (
-		<Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+		<Box sx={{ height: "100dvh", overflow: "hidden", display: "flex", flexDirection: "column" }}>
 			{/* Modern Top Bar */}
 			<Box
 				component="header"
@@ -346,11 +345,12 @@ export default function Admin() {
 			</Box>
 
 			{/* Portal Body with Sidebar & Content */}
-			<Container maxWidth="xl" sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+			<Container maxWidth="xl" sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
 				<Box
 					sx={{
 						display: "flex",
 						flex: 1,
+						minHeight: 0,
 						gap: { md: 4 },
 					}}
 				>
@@ -478,8 +478,12 @@ export default function Admin() {
 						component="main"
 						sx={{
 							flex: 1,
-							overflow: "auto",
-							py: { xs: 2.5, md: 3.5 },
+							minHeight: 0,
+							display: "flex",
+							flexDirection: "column",
+							overflow: "hidden",
+							pt: { xs: 2.5, md: 3.5 },
+							pb: 0,
 							px: { xs: 0, md: 1 },
 							minWidth: 0,
 						}}
@@ -508,12 +512,7 @@ function AdminTabContent({ activeTab }: { activeTab: AdminTab }) {
 			return <AdminSeasonsTab />;
 
 		case "teams":
-			return (
-				<Stack spacing={4}>
-					<AdminAddTeamTab />
-					<AdminTeamsTab />
-				</Stack>
-			);
+			return <AdminTeamsTab />;
 
 		case "players":
 			return <AdminPlayersTab />;
