@@ -11,7 +11,10 @@ import {
 	Typography,
 	Alert,
 	CircularProgress,
+	CssBaseline,
+	ThemeProvider,
 } from "@mui/material";
+import { theme } from "../theme";
 import SportsSoccerIcon from "@mui/icons-material/SportsSoccer";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -39,7 +42,9 @@ export default function LoginPage() {
 	};
 
 	return (
-		<Box
+		<ThemeProvider theme={theme}>
+			<CssBaseline />
+			<Box
 			sx={{
 				minHeight: "100vh",
 				display: "flex",
@@ -238,5 +243,6 @@ export default function LoginPage() {
 				</Box>
 			</Container>
 		</Box>
+		</ThemeProvider>
 	);
 }
