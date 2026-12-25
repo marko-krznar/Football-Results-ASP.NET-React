@@ -16,8 +16,7 @@ export function TeamBannerCard({ teamName, kitType, captainName, playerCount }: 
 			sx={{
 				flex: 1,
 				bgcolor: "background.paper",
-				borderRadius: 3,
-				p: 2,
+				p: 3,
 				minWidth: { xs: "100%", sm: 260 },
 			}}
 		>

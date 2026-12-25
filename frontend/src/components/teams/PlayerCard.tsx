@@ -27,7 +27,6 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 			sx={{
 				position: "relative",
 				bgcolor: "background.paper",
-				borderRadius: 3,
 				p: 2.5,
 				pt: 3,
 				display: "flex",
@@ -54,6 +53,7 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 					bgcolor: isWhiteTeam ? "text.primary" : "surface.highest",
 					color: isWhiteTeam ? "surface.main" : "text.primary",
 					lineHeight: 1.3,
+					fontSize: "0.65rem",
 				}}
 			>
 				{isWhiteTeam ? "Bijeli" : "Crni"}

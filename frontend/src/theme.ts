@@ -142,7 +142,7 @@ const baseTheme = createTheme({
 		borderRadius: 16,
 	},
 	typography: {
-		fontFamily: '"Manrope", sans-serif',
+		fontFamily: '"Lexend", sans-serif',
 		fontSize: 16,
 		h1: {
 			fontFamily: '"Lexend", sans-serif',
@@ -171,12 +171,12 @@ const baseTheme = createTheme({
 			fontWeight: 600,
 		},
 		h6: {
-			fontFamily: '"Manrope", sans-serif',
+			fontFamily: '"Lexend", sans-serif',
 			color: "#FFFFFF",
 			fontWeight: 600,
 		},
 		subtitle1: {
-			fontFamily: '"Manrope", sans-serif',
+			fontFamily: '"Lexend", sans-serif',
 			lineHeight: 1.2,
 			fontWeight: 700,
 			color: "#FFFFFF",
@@ -187,21 +187,21 @@ const baseTheme = createTheme({
 			color: "#FFFFFF",
 		},
 		body1: {
-			fontFamily: '"Manrope", sans-serif',
+			fontFamily: '"Lexend", sans-serif',
 			color: "#ADAAAA",
 		},
 		body2: {
-			fontFamily: '"Manrope", sans-serif',
+			fontFamily: '"Lexend", sans-serif',
 			color: "#ADAAAA",
 		},
 		overline: {
-			fontFamily: '"Manrope", sans-serif',
+			fontFamily: '"Lexend", sans-serif',
 			textTransform: "uppercase",
 			letterSpacing: "0.05em",
 			fontWeight: 600,
 		},
 		button: {
-			fontFamily: '"Manrope", sans-serif',
+			fontFamily: '"Lexend", sans-serif',
 			fontWeight: 600,
 			textTransform: "none",
 		},
@@ -244,9 +244,6 @@ const baseTheme = createTheme({
 					transition: theme.transitions.create("background-color", {
 						duration: theme.transitions.duration.short,
 					}),
-					"&:hover": {
-						backgroundColor: theme.palette.surface.bright,
-					},
 				}),
 			},
 		},
