@@ -36,6 +36,7 @@ export default function AdminPlayersTab() {
 	const [updatePlayer, { isLoading: isUpdating }] = useUpdatePlayerMutation();
 
 	const [newPlayerName, setNewPlayerName] = useState("");
+	const [addModalOpen, setAddModalOpen] = useState(false);
 	const [successMsg, setSuccessMsg] = useState("");
 	const [formError, setFormError] = useState("");
 
@@ -94,19 +95,51 @@ export default function AdminPlayersTab() {
 	};
 
 	return (
-		<Stack spacing={3}>
-			<Box>
-				<Typography variant="h3" component="h2" gutterBottom>
-					Upravljanje igračima
-				</Typography>
-				<Typography variant="body2" sx={{ color: "text.secondary" }}>
-					Popis registriranih igrača lige i brzo dodavanje novih članova.
-				</Typography>
-			</Box>
+		<Stack spacing={3} sx={{ flex: 1, minHeight: 0 }}>
+			<Stack
+				direction={{ xs: "column", sm: "row" }}
+				alignItems={{ xs: "flex-start", sm: "center" }}
+				justifyContent="space-between"
+				spacing={2}
+				sx={{ flexShrink: 0 }}
+			>
+				<Box>
+					<Typography variant="h3" component="h2" gutterBottom>
+						Upravljanje igračima
+					</Typography>
+					<Typography variant="body2" sx={{ color: "text.secondary" }}>
+						Popis registriranih igrača lige i brzo dodavanje novih članova.
+					</Typography>
+				</Box>
 
-			<Card
+				<Button
+					variant="contained"
+					color="primary"
+					startIcon={<AddIcon />}
+					onClick={() => {
+						setFormError("");
+						setNewPlayerName("");
+						setAddModalOpen(true);
+					}}
+					sx={{
+						borderRadius: "20px",
+						px: 2.5,
+						py: 1,
+						fontWeight: 600,
+						textTransform: "none",
+						whiteSpace: "nowrap",
+					}}
+				>
+					Dodaj igrača
+				</Button>
+			</Stack>
+
+			<Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", pb: { xs: 2.5, md: 3.5 } }}>
+				<Stack spacing={3}>
+					<Card
 				sx={{
 					backgroundColor: "background.paper",
+					borderColor: "divider",
 					borderRadius: "1rem",
 				}}
 			>
@@ -121,49 +154,6 @@ export default function AdminPlayersTab() {
 							{successMsg}
 						</Alert>
 					)}
-
-					{/* Quick add form */}
-					<Box
-						component="form"
-						onSubmit={handleAddSubmit}
-						sx={{
-							p: 2,
-							borderRadius: "12px",
-							backgroundColor: "action.hover",
-							mb: 3,
-						}}
-					>
-						<Typography variant="subtitle1" sx={{ color: "text.primary", mb: 2 }}>
-							Novi igrač
-						</Typography>
-						<Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems="center">
-							<TextField
-								size="small"
-								label="Ime i prezime igrača"
-								value={newPlayerName}
-								onChange={(e) => setNewPlayerName(e.target.value)}
-								fullWidth
-								required
-							/>
-							<Button
-								type="submit"
-								variant="contained"
-								color="primary"
-								size="medium"
-								disabled={isAdding}
-								startIcon={<AddIcon />}
-								sx={{
-									borderRadius: "20px",
-									px: 3,
-									fontWeight: 600,
-									textTransform: "none",
-									whiteSpace: "nowrap",
-								}}
-							>
-								{isAdding ? "Dodavanje…" : "Dodaj igrača"}
-							</Button>
-						</Stack>
-					</Box>
 
 					{/* Players table */}
 					<Box sx={{ mt: 1 }}>
@@ -248,6 +238,39 @@ export default function AdminPlayersTab() {
 					</DialogActions>
 				</Box>
 			</Dialog>
+			<Dialog open={addModalOpen} onClose={() => setAddModalOpen(false)} fullWidth maxWidth="xs">
+				<DialogTitle>Novi igrač</DialogTitle>
+				<Box
+					component="form"
+					onSubmit={async (e) => {
+						await handleAddSubmit(e);
+						setAddModalOpen(false);
+					}}
+				>
+					<DialogContent>
+						<TextField
+							autoFocus
+							margin="dense"
+							label="Ime i prezime igrača"
+							type="text"
+							fullWidth
+							value={newPlayerName}
+							onChange={(e) => setNewPlayerName(e.target.value)}
+							required
+						/>
+					</DialogContent>
+					<DialogActions>
+						<Button onClick={() => setAddModalOpen(false)} variant="outlined">
+							Odustani
+						</Button>
+						<Button type="submit" variant="contained" color="primary" disabled={isAdding}>
+							{isAdding ? <CircularProgress size={24} /> : "Dodaj igrača"}
+						</Button>
+					</DialogActions>
+				</Box>
+			</Dialog>
+				</Stack>
+			</Box>
 		</Stack>
 	);
 }

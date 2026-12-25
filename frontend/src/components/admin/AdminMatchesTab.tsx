@@ -44,12 +44,13 @@ export default function AdminMatchesTab() {
 	const selectedSeason = seasons && seasons.find((s) => s.id === selectedSeasonId);
 
 	return (
-		<Stack spacing={3}>
+		<Stack spacing={3} sx={{ flex: 1, minHeight: 0 }}>
 			<Stack
 				direction={{ xs: "column", sm: "row" }}
 				alignItems={{ xs: "flex-start", sm: "center" }}
 				justifyContent="space-between"
 				spacing={2}
+				sx={{ flexShrink: 0 }}
 			>
 				<Box>
 					<Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 0.5 }}>
@@ -94,7 +95,9 @@ export default function AdminMatchesTab() {
 				</Button>
 			</Stack>
 
-			<Box
+			<Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", pb: { xs: 2.5, md: 3.5 } }}>
+				<Stack spacing={3}>
+					<Box
 				sx={{
 					display: { xs: "flex", sm: "none" },
 					position: "fixed",
@@ -190,6 +193,8 @@ export default function AdminMatchesTab() {
 					</DialogActions>
 				</Dialog>
 			)}
+				</Stack>
+			</Box>
 		</Stack>
 	);
 }

@@ -106,12 +106,13 @@ export default function AdminExpensesTab() {
 	};
 
 	return (
-		<Stack spacing={3}>
+		<Stack spacing={3} sx={{ flex: 1, minHeight: 0 }}>
 			<Stack
 				direction={{ xs: "column", sm: "row" }}
 				alignItems={{ xs: "flex-start", sm: "center" }}
 				justifyContent="space-between"
 				spacing={2}
+				sx={{ flexShrink: 0 }}
 			>
 				<Box flex={1}>
 					<Typography variant="h3" component="h2" gutterBottom>
@@ -139,7 +140,9 @@ export default function AdminExpensesTab() {
 				</Button>
 			</Stack>
 
-			{isLoading && <Typography>Loading…</Typography>}
+			<Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", pb: { xs: 2.5, md: 3.5 } }}>
+				<Stack spacing={3}>
+					{isLoading && <Typography>Loading…</Typography>}
 			{isError && <Typography color="error">Učitavanje troškova nije uspjelo.</Typography>}
 
 			{expenses.length === 0 && !isLoading && (
@@ -176,6 +179,8 @@ export default function AdminExpensesTab() {
 				handleClose={() => setDeleteDialogOpen(false)}
 				handleConfirm={handleConfirmDelete}
 			/>
+				</Stack>
+			</Box>
 		</Stack>
 	);
 }
