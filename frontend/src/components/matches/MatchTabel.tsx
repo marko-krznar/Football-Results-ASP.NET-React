@@ -56,8 +56,6 @@ const TH_SX = {
 	letterSpacing: "0.08em",
 	fontSize: "0.7rem",
 	color: "text.secondary",
-	borderBottom: "1px solid",
-	borderColor: "divider",
 	py: 1.5,
 	whiteSpace: "nowrap" as const,
 };

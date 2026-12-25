@@ -28,7 +28,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				backgroundColor: "background.paper",
 				borderRadius: 4,
 				p: 4,
-				border: 1,
 				borderColor: isActive ? "primary.main" : "divider",
 				display: "flex",
 				flexDirection: "column",
@@ -82,9 +81,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								fontWeight: 600,
 								borderRadius: "16px",
 								px: 0.5,
-								border: 1,
-								borderColor: "divider",
-							}}
+								}}
 						/>
 					)}
 				</Stack>
@@ -99,9 +96,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 					display: "flex",
 					alignItems: "center",
 					gap: 2,
-					border: 1,
-					borderColor: "divider",
-				}}
+					}}
 			>
 				<CalendarTodayOutlinedIcon sx={{ color: "text.secondary", fontSize: "1.4rem" }} />
 				<Box>
@@ -137,9 +132,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 						backgroundColor: "action.hover",
 						borderRadius: 3,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
-					}}
+						}}
 				>
 					<Typography
 						variant="caption"
@@ -170,9 +163,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 						backgroundColor: "action.hover",
 						borderRadius: 3,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
-					}}
+						}}
 				>
 					<Typography
 						variant="caption"
@@ -227,9 +218,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 						backgroundColor: "action.hover",
 						borderRadius: 3,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
-					}}
+						}}
 				>
 					<Stack direction="row" alignItems="center" spacing={2}>
 						{/* Circular progress percentage */}
@@ -239,7 +228,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								height: 44,
 								borderRadius: "50%",
 								border: 3,
-								borderColor: "divider",
 								borderTopColor: "primary.main",
 								display: "flex",
 								alignItems: "center",
@@ -283,8 +271,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 						backgroundColor: "action.hover",
 						borderRadius: 3,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
 						display: "flex",
 						alignItems: "center",
 					}}

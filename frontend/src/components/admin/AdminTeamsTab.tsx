@@ -175,7 +175,6 @@ export default function AdminTeamsTab() {
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
-					borderColor: "divider",
 					borderRadius: "1rem",
 				}}
 			>
@@ -224,7 +223,6 @@ export default function AdminTeamsTab() {
 														sx={{
 															borderRadius: "16px",
 															textTransform: "none",
-															borderColor: "divider",
 															color: "text.primary",
 															"&:hover": { borderColor: "text.primary" },
 														}}
@@ -372,7 +370,6 @@ export default function AdminTeamsTab() {
 											overflowY: "auto",
 											p: 1,
 											border: "1px solid",
-											borderColor: "divider",
 											borderRadius: 1,
 										}}
 									>

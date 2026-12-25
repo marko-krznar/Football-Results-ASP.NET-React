@@ -108,7 +108,6 @@ export default function AdminPlayersTab() {
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
-					borderColor: "divider",
 					borderRadius: "1rem",
 				}}
 			>
@@ -133,7 +132,6 @@ export default function AdminPlayersTab() {
 							borderRadius: "12px",
 							backgroundColor: "action.hover",
 							border: "1px solid",
-							borderColor: "divider",
 							mb: 3,
 						}}
 					>

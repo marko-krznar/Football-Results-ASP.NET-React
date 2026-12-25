@@ -44,8 +44,6 @@ export default function AdminBottomNav() {
 				left: 0,
 				right: 0,
 				zIndex: (t) => t.zIndex.appBar,
-				borderTop: "1px solid",
-				borderColor: "divider",
 				backgroundColor: "rgba(14, 15, 14, 0.88)",
 				backdropFilter: "blur(16px)",
 			}}

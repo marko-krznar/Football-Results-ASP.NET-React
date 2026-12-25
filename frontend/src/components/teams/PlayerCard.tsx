@@ -27,8 +27,6 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 			sx={{
 				position: "relative",
 				bgcolor: "background.paper",
-				border: 1,
-				borderColor: "divider",
 				borderRadius: 3,
 				p: 2.5,
 				pt: 3,

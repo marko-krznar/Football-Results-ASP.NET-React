@@ -74,7 +74,6 @@ export default function AdminSeasonsTab() {
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
-					borderColor: "divider",
 					borderRadius: "1rem",
 				}}
 			>

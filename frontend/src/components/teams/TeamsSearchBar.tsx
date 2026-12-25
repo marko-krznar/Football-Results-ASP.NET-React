@@ -30,7 +30,6 @@ export default function TeamsSearchBar({ searchQuery, onSearchChange }: TeamsSea
 						borderRadius: 6,
 						bgcolor: "background.paper",
 						"& fieldset": {
-							borderColor: "divider",
 						},
 						"&:hover fieldset": {
 							borderColor: "primary.main",

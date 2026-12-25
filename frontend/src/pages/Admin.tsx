@@ -116,8 +116,6 @@ export default function Admin() {
 					zIndex: (t) => t.zIndex.appBar,
 					backdropFilter: "blur(16px)",
 					backgroundColor: "rgba(14, 15, 14, 0.8)",
-					borderBottom: "1px solid",
-					borderColor: "divider",
 				}}
 			>
 				<Container maxWidth="xl">
@@ -231,7 +229,6 @@ export default function Admin() {
 											px: 1.5,
 											py: 0.75,
 											border: "1px solid",
-											borderColor: "divider",
 											backgroundColor: "action.hover",
 											"&:hover": { backgroundColor: "action.selected" },
 										}}
@@ -249,7 +246,6 @@ export default function Admin() {
 													borderRadius: "12px",
 													minWidth: 160,
 													border: "1px solid",
-													borderColor: "divider",
 												},
 											},
 										}}
@@ -283,7 +279,6 @@ export default function Admin() {
 											borderRadius: "20px",
 											backgroundColor: "action.hover",
 											border: "1px solid",
-											borderColor: "divider",
 										}}
 									>
 										<Avatar
@@ -324,7 +319,6 @@ export default function Admin() {
 								startIcon={<ArrowBackIcon />}
 								sx={{
 									textTransform: "none",
-									borderColor: "divider",
 									color: "text.secondary",
 									borderRadius: "20px",
 									px: 1.5,
@@ -364,7 +358,6 @@ export default function Admin() {
 								width: SIDEBAR_WIDTH,
 								flexShrink: 0,
 								borderRight: "1px solid",
-								borderColor: "divider",
 								backgroundColor: "transparent",
 								pt: 3,
 								pb: 3,
@@ -445,7 +438,7 @@ export default function Admin() {
 							</Box>
 
 							{/* Bottom of sidebar: Logout action */}
-							<Box sx={{ px: 1, pt: 2, borderTop: "1px solid", borderColor: "divider" }}>
+							<Box sx={{ px: 1, pt: 2, }}>
 								<ListItemButton
 									onClick={() => setLogoutModalOpen(true)}
 									sx={{

@@ -39,7 +39,6 @@ function TeamScoreColumn({
 					height: 44,
 					borderRadius: "50%",
 					backgroundColor: isDarkJersey ? "background.default" : "background.paper",
-					border: 1,
 					borderColor: isDarkJersey ? "divider" : "text.secondary",
 					display: "flex",
 					alignItems: "center",
@@ -94,7 +93,6 @@ function TeamRosterBox({
 						borderRadius: "50%",
 						backgroundColor: isDarkJersey ? "text.secondary" : "background.paper",
 						border: isDarkJersey ? 0 : 1,
-						borderColor: "divider",
 					}}
 				/>
 				<Typography
@@ -111,9 +109,7 @@ function TeamRosterBox({
 					p: 1.5,
 					borderRadius: 2,
 					backgroundColor: "action.hover",
-					border: 1,
-					borderColor: "divider",
-				}}
+					}}
 			>
 				<Typography variant="body2" color="text.primary" sx={{ lineHeight: 1.5 }}>
 					{playerNames.join(", ")}
@@ -196,9 +192,7 @@ export default function MatchesMobileCardList({
 												backgroundColor: "action.hover",
 												borderRadius: 1.5,
 												p: 0.8,
-												border: 1,
-												borderColor: "divider",
-											}}
+												}}
 											onClick={() => {
 												setEditingMatchId?.(match.id);
 												setEditModalOpen?.(true);
@@ -213,7 +207,6 @@ export default function MatchesMobileCardList({
 												backgroundColor: "action.hover",
 												borderRadius: 1.5,
 												p: 0.8,
-												border: 1,
 												borderColor: "error.main",
 											}}
 											onClick={() => {
@@ -237,9 +230,7 @@ export default function MatchesMobileCardList({
 										p: 1.2,
 										borderRadius: 2,
 										backgroundColor: "background.paper",
-										border: 1,
-										borderColor: "divider",
-									}}
+										}}
 								>
 									<InfoOutlinedIcon sx={{ fontSize: 18, color: "warning.main" }} />
 									<Typography variant="caption" color="text.secondary">
@@ -248,7 +239,7 @@ export default function MatchesMobileCardList({
 								</Box>
 							)}
 
-							<Divider sx={{ my: 0.5, borderColor: "divider", opacity: 0.6 }} />
+							<Divider sx={{ my: 0.5, opacity: 0.6 }} />
 
 							{/* Scoreboard: Team 2 vs Team 1 */}
 							<Stack
@@ -298,7 +289,7 @@ export default function MatchesMobileCardList({
 								/>
 							</Stack>
 
-							<Divider sx={{ my: 0.5, borderColor: "divider", opacity: 0.6 }} />
+							<Divider sx={{ my: 0.5, opacity: 0.6 }} />
 
 							{/* Set-by-Set Breakdown */}
 							<Box>
@@ -330,9 +321,7 @@ export default function MatchesMobileCardList({
 													py: 0.75,
 													borderRadius: 2,
 													backgroundColor: "action.hover",
-													border: 1,
-													borderColor: "divider",
-												}}
+													}}
 											>
 												<Typography
 													variant="caption"
@@ -358,7 +347,7 @@ export default function MatchesMobileCardList({
 								)}
 							</Box>
 
-							<Divider sx={{ my: 0.5, borderColor: "divider", opacity: 0.6 }} />
+							<Divider sx={{ my: 0.5, opacity: 0.6 }} />
 
 							{/* Rosters Section */}
 							<Stack spacing={1.5}>

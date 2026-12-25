@@ -106,8 +106,6 @@ export default function TeamsHeader({
 							py: 0.25,
 							borderRadius: 4,
 							bgcolor: "background.paper",
-							border: 1,
-							borderColor: "divider",
 							color: "text.secondary",
 							fontWeight: 800,
 							fontSize: "0.7rem",
