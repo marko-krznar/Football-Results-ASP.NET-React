@@ -1,4 +1,4 @@
-import { Box, Card, CardContent, Typography, IconButton, Stack, Divider, Chip } from "@mui/material";
+import { Box, Card, CardContent, Typography, IconButton, Stack, Chip } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
@@ -239,7 +239,6 @@ export default function MatchesMobileCardList({
 								</Box>
 							)}
 
-							<Divider sx={{ my: 0.5, opacity: 0.6 }} />
 
 							{/* Scoreboard: Team 2 vs Team 1 */}
 							<Stack
@@ -289,7 +288,6 @@ export default function MatchesMobileCardList({
 								/>
 							</Stack>
 
-							<Divider sx={{ my: 0.5, opacity: 0.6 }} />
 
 							{/* Set-by-Set Breakdown */}
 							<Box>
@@ -347,7 +345,6 @@ export default function MatchesMobileCardList({
 								)}
 							</Box>
 
-							<Divider sx={{ my: 0.5, opacity: 0.6 }} />
 
 							{/* Rosters Section */}
 							<Stack spacing={1.5}>

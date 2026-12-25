@@ -138,7 +138,6 @@ export default function AdminAddTeamMembersTab() {
 												display: "grid",
 												gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
 												backgroundColor: "action.hover",
-												border: "1px solid",
 												padding: 2,
 												gap: 1,
 												borderRadius: "12px",

@@ -20,9 +20,15 @@ export const SurfaceCard = ({
 			sx={[
 				(theme) => ({
 					backgroundColor: theme.palette.surface[level],
-					borderRadius: { xs: "1.5rem", sm: theme.radii.card },
-					p: { xs: 2.5, sm: theme.customSpacing[6] },
+					borderRadius: theme.radii.card,
+					p: theme.customSpacing[6],
 					border: "none",
+					transition: theme.transitions.create("background-color", {
+						duration: theme.transitions.duration.short,
+					}),
+					"&:hover": {
+						backgroundColor: theme.palette.surface.bright,
+					},
 				}),
 				...(Array.isArray(sx) ? sx : sx ? [sx] : []),
 			]}

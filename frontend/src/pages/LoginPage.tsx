@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import {
+	alpha,
 	Box,
 	Button,
 	Container,
@@ -71,7 +72,7 @@ export default function LoginPage() {
 						alignItems: "center",
 						gap: 3,
 						backgroundColor: theme.palette.surface.high,
-						borderRadius: { xs: "1.5rem", sm: theme.radii.card },
+						borderRadius: theme.radii.card,
 						padding: { xs: "2rem 1.5rem", sm: "3rem 2.5rem" },
 						boxShadow: "0px 24px 48px rgba(0,0,0,0.4)",
 					})}
@@ -163,7 +164,7 @@ export default function LoginPage() {
 								severity="error"
 								sx={(theme) => ({
 									borderRadius: theme.radii.md,
-									backgroundColor: "rgba(240, 121, 112, 0.12)",
+									backgroundColor: alpha(theme.palette.error.main, 0.12),
 									color: theme.palette.error.main,
 									"& .MuiAlert-icon": { color: theme.palette.error.main },
 								})}

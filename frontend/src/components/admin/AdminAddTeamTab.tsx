@@ -68,7 +68,6 @@ export default function AdminAddTeamTab() {
 			</Box>
 
 			<Card
-				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
 					borderRadius: "1rem",

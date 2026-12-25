@@ -105,7 +105,6 @@ export default function AdminPlayersTab() {
 			</Box>
 
 			<Card
-				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
 					borderRadius: "1rem",
@@ -131,7 +130,6 @@ export default function AdminPlayersTab() {
 							p: 2,
 							borderRadius: "12px",
 							backgroundColor: "action.hover",
-							border: "1px solid",
 							mb: 3,
 						}}
 					>

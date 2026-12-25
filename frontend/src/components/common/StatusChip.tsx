@@ -1,4 +1,4 @@
-import { Chip, type ChipProps } from "@mui/material";
+import { alpha, Chip, type ChipProps } from "@mui/material";
 
 export interface StatusChipProps extends ChipProps {
 	active?: boolean;
@@ -23,9 +23,9 @@ export const StatusChip = ({
 					textTransform: "uppercase",
 					...(active
 						? {
-								backgroundColor: "rgba(0, 229, 255, 0.14)",
+								backgroundColor: alpha(theme.palette.tertiary.main, 0.14),
 								color: theme.palette.tertiary.main,
-								boxShadow: "0 0 8px 2px rgba(0, 229, 255, 0.3)",
+								boxShadow: `0 0 2px ${alpha(theme.palette.tertiary.main, 0.3)}`,
 							}
 						: {
 								backgroundColor: theme.palette.surface.highest,

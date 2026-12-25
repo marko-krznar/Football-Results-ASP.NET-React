@@ -1,4 +1,4 @@
-import { createTheme, responsiveFontSizes } from "@mui/material";
+import { alpha, createTheme, responsiveFontSizes } from "@mui/material";
 
 declare module "@mui/material/styles" {
 	interface SurfacePalette {
@@ -208,16 +208,16 @@ const baseTheme = createTheme({
 	},
 	components: {
 		MuiCssBaseline: {
-			styleOverrides: {
+			styleOverrides: (theme) => ({
 				body: {
-					backgroundColor: "#0E0E0E",
-					color: "#FFFFFF",
+					backgroundColor: theme.palette.surface.main,
+					color: theme.palette.text.primary,
 				},
 				"*:focus-visible": {
-					outline: "2px solid #90CAF9",
+					outline: `2px solid ${theme.palette.primary.main}`,
 					outlineOffset: "2px",
 				},
-			},
+			}),
 		},
 		MuiStack: {
 			defaultProps: {
@@ -240,9 +240,12 @@ const baseTheme = createTheme({
 					boxShadow: "none",
 					border: "none",
 					borderRadius: theme.radii.card,
-					padding: "1.25rem",
-					[theme.breakpoints.up("sm")]: {
-						padding: theme.customSpacing[6],
+					padding: theme.customSpacing[6],
+					transition: theme.transitions.create("background-color", {
+						duration: theme.transitions.duration.short,
+					}),
+					"&:hover": {
+						backgroundColor: theme.palette.surface.bright,
 					},
 				}),
 			},
@@ -281,11 +284,30 @@ const baseTheme = createTheme({
 						boxShadow: "none",
 					},
 				}),
+				containedSecondary: ({ theme }) => ({
+					backgroundColor: theme.palette.surface.highest,
+					color: theme.palette.text.primary,
+					boxShadow: "none",
+					"&:hover": {
+						backgroundColor: theme.palette.surface.bright,
+						boxShadow: "none",
+					},
+				}),
+				textPrimary: ({ theme }) => ({
+					backgroundColor: "transparent",
+					color: theme.palette.primary.main,
+					"&:hover": {
+						backgroundColor: alpha(theme.palette.primary.main, 0.08),
+					},
+				}),
+				sizeLarge: ({ theme }) => ({
+					padding: `${theme.customSpacing[4]} ${theme.customSpacing[8]}`,
+				}),
 				outlined: ({ theme }) => ({
 					borderColor: theme.palette.outlineVariant,
 					"&:hover": {
 						borderColor: theme.palette.primary.main,
-						backgroundColor: "rgba(144, 202, 249, 0.08)",
+						backgroundColor: alpha(theme.palette.primary.main, 0.08),
 					},
 				}),
 			},
@@ -296,14 +318,14 @@ const baseTheme = createTheme({
 					backgroundColor: theme.palette.surface.low,
 					borderRadius: theme.radii.md,
 					"& .MuiOutlinedInput-notchedOutline": {
-						borderColor: theme.palette.outlineVariant,
+						borderColor: "transparent",
 					},
 					"&:hover .MuiOutlinedInput-notchedOutline": {
-						borderColor: "rgba(144, 202, 249, 0.4)",
+						borderColor: alpha(theme.palette.primary.main, 0.2),
 					},
 					"&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-						borderColor: theme.palette.primary.main,
-						borderWidth: "2px",
+						borderColor: alpha(theme.palette.primary.main, 0.4),
+						borderWidth: "1px",
 					},
 				}),
 			},

@@ -28,7 +28,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				backgroundColor: "background.paper",
 				borderRadius: 4,
 				p: 4,
-				borderColor: isActive ? "primary.main" : "divider",
+				borderColor: isActive ? "primary.main" : "transparent",
 				display: "flex",
 				flexDirection: "column",
 				justifyContent: "space-between",

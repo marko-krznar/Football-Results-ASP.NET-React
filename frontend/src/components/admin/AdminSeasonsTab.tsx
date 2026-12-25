@@ -71,7 +71,6 @@ export default function AdminSeasonsTab() {
 				</Typography>
 			</Box>
 			<Card
-				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
 					borderRadius: "1rem",

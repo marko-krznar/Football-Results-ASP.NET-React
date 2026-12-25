@@ -62,7 +62,6 @@ export default function AdminMatchesTab() {
 								size="small"
 								sx={{
 									backgroundColor: "action.selected",
-									border: "1px solid",
 									fontWeight: 600,
 									color: "text.secondary",
 								}}

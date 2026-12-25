@@ -369,7 +369,7 @@ export default function AdminTeamsTab() {
 											maxHeight: 200,
 											overflowY: "auto",
 											p: 1,
-											border: "1px solid",
+											backgroundColor: "surface.low",
 											borderRadius: 1,
 										}}
 									>

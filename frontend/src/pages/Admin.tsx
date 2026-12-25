@@ -114,8 +114,8 @@ export default function Admin() {
 					position: "sticky",
 					top: 0,
 					zIndex: (t) => t.zIndex.appBar,
-					backdropFilter: "blur(16px)",
-					backgroundColor: "rgba(14, 15, 14, 0.8)",
+					backdropFilter: (theme) => theme.glass.backdropFilter,
+					backgroundColor: (theme) => theme.glass.background,
 				}}
 			>
 				<Container maxWidth="xl">
@@ -147,8 +147,6 @@ export default function Admin() {
 										height: { xs: 36, sm: 42 },
 										borderRadius: "12px",
 										backgroundColor: "rgba(25, 118, 210, 0.14)",
-										border: "1px solid",
-										borderColor: "primary.dark",
 										display: "flex",
 										alignItems: "center",
 										justifyContent: "center",
@@ -228,7 +226,6 @@ export default function Admin() {
 											borderRadius: "20px",
 											px: 1.5,
 											py: 0.75,
-											border: "1px solid",
 											backgroundColor: "action.hover",
 											"&:hover": { backgroundColor: "action.selected" },
 										}}
@@ -245,7 +242,6 @@ export default function Admin() {
 													mt: 0.5,
 													borderRadius: "12px",
 													minWidth: 160,
-													border: "1px solid",
 												},
 											},
 										}}
@@ -278,7 +274,6 @@ export default function Admin() {
 											py: 0.5,
 											borderRadius: "20px",
 											backgroundColor: "action.hover",
-											border: "1px solid",
 										}}
 									>
 										<Avatar
@@ -357,8 +352,7 @@ export default function Admin() {
 							sx={{
 								width: SIDEBAR_WIDTH,
 								flexShrink: 0,
-								borderRight: "1px solid",
-								backgroundColor: "transparent",
+								backgroundColor: "surface.low",
 								pt: 3,
 								pb: 3,
 								display: "flex",
