@@ -1,4 +1,4 @@
-import { Avatar, Box, Card, Chip, Tooltip, Typography, useTheme } from "@mui/material";
+import { Avatar, Box, Card, Chip, Tooltip, Typography } from "@mui/material";
 import type { TeamMember } from "../../redux/api/teamMembersApi";
 
 interface PlayerCardProps {
@@ -8,7 +8,6 @@ interface PlayerCardProps {
 }
 
 export default function PlayerCard({ player, teamType, appearances = 0 }: PlayerCardProps) {
-	const theme = useTheme();
 	const isWhiteTeam = teamType === "bijeli";
 
 	// Extract initials (first letter of first name or single initial)
@@ -28,9 +27,6 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 			sx={{
 				position: "relative",
 				bgcolor: "background.paper",
-				border: 1,
-				borderColor: "divider",
-				borderRadius: 3,
 				p: 2.5,
 				pt: 3,
 				display: "flex",
@@ -50,16 +46,14 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 					left: 10,
 					px: 1,
 					py: 0.2,
-					borderRadius: 3,
-					fontSize: "0.65rem",
+					borderRadius: (theme) => theme.radii?.pill ?? "9999px",
 					fontWeight: 700,
-					letterSpacing: "0.03em",
+					letterSpacing: "0.05em",
 					textTransform: "uppercase",
-					bgcolor: isWhiteTeam ? "#ffffff" : "#111827",
-					color: isWhiteTeam ? "#111827" : "#ffffff",
-					border: 1,
-					borderColor: isWhiteTeam ? "#e5e7eb" : "#374151",
+					bgcolor: isWhiteTeam ? "text.primary" : "surface.highest",
+					color: isWhiteTeam ? "surface.main" : "text.primary",
 					lineHeight: 1.3,
+					fontSize: "0.65rem",
 				}}
 			>
 				{isWhiteTeam ? "Bijeli" : "Crni"}
@@ -70,12 +64,9 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 				sx={{
 					width: 48,
 					height: 48,
-					bgcolor: isWhiteTeam ? "#ffffff" : theme.palette.grey[800],
-					color: isWhiteTeam ? "#111827" : "text.primary",
+					bgcolor: isWhiteTeam ? "text.primary" : "surface.highest",
+					color: isWhiteTeam ? "surface.main" : "text.primary",
 					fontWeight: 800,
-					fontSize: "1.15rem",
-					border: 1,
-					borderColor: isWhiteTeam ? "#e5e7eb" : "divider",
 					mb: 1,
 					mt: 0.5,
 				}}

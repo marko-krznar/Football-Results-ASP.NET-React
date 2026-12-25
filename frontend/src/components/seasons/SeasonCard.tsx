@@ -17,19 +17,15 @@ interface SeasonCardProps {
 export default function SeasonCard({ season, isActive, stats }: SeasonCardProps) {
 	const hasRealData = Boolean(stats && stats.matchCount > 0);
 	const matchesPlayed = stats?.matchCount ?? 0;
-	const progressPct = hasRealData
-		? Math.min(Math.round((matchesPlayed / PLANNED_MATCHES_PER_SEASON) * 100), 100)
-		: 0;
+	const progressPct = hasRealData ? Math.min(Math.round((matchesPlayed / PLANNED_MATCHES_PER_SEASON) * 100), 100) : 0;
 	const leaderOrWinner = getSeasonLeaderOrWinner(stats);
 
 	return (
 		<Card
 			sx={{
 				backgroundColor: "background.paper",
-				borderRadius: 4,
 				p: 4,
-				border: 1,
-				borderColor: isActive ? "primary.main" : "divider",
+				borderColor: isActive ? "primary.main" : "transparent",
 				display: "flex",
 				flexDirection: "column",
 				justifyContent: "space-between",
@@ -82,8 +78,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								fontWeight: 600,
 								borderRadius: "16px",
 								px: 0.5,
-								border: 1,
-								borderColor: "divider",
 							}}
 						/>
 					)}
@@ -94,13 +88,11 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 			<Box
 				sx={{
 					backgroundColor: "action.hover",
-					borderRadius: 3,
+					borderRadius: 1,
 					p: 2,
 					display: "flex",
 					alignItems: "center",
 					gap: 2,
-					border: 1,
-					borderColor: "divider",
 				}}
 			>
 				<CalendarTodayOutlinedIcon sx={{ color: "text.secondary", fontSize: "1.4rem" }} />
@@ -135,10 +127,8 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 3,
+						borderRadius: 1,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
 					}}
 				>
 					<Typography
@@ -168,10 +158,8 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 3,
+						borderRadius: 1,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
 					}}
 				>
 					<Typography
@@ -225,10 +213,8 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 3,
+						borderRadius: 1,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
 					}}
 				>
 					<Stack direction="row" alignItems="center" spacing={2}>
@@ -239,7 +225,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								height: 44,
 								borderRadius: "50%",
 								border: 3,
-								borderColor: "divider",
 								borderTopColor: "primary.main",
 								display: "flex",
 								alignItems: "center",
@@ -281,10 +266,8 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 3,
+						borderRadius: 1,
 						p: 2,
-						border: 1,
-						borderColor: "divider",
 						display: "flex",
 						alignItems: "center",
 					}}

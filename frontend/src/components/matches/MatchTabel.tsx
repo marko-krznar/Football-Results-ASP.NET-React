@@ -56,8 +56,6 @@ const TH_SX = {
 	letterSpacing: "0.08em",
 	fontSize: "0.7rem",
 	color: "text.secondary",
-	borderBottom: "1px solid",
-	borderColor: "divider",
 	py: 1.5,
 	whiteSpace: "nowrap" as const,
 };
@@ -73,9 +71,7 @@ function SetPill({ setIndex, blackGoals, whiteGoals }: { setIndex: number; black
 				px: 1.25,
 				py: 0.5,
 				borderRadius: 1.5,
-				border: "1px solid",
-				borderColor: "divider",
-				backgroundColor: "action.hover",
+				backgroundColor: "surface.highest",
 				minWidth: 60,
 				gap: 0.25,
 			}}
@@ -187,7 +183,7 @@ export default function MatchTabel({
 								}}
 							>
 								{/* ── Date & Location ── */}
-								<TableCell sx={{ py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+								<TableCell sx={{ py: 2 }}>
 									<Stack spacing={0.5}>
 										<Stack direction="row" spacing={0.75} alignItems="center">
 											<Typography
@@ -214,7 +210,7 @@ export default function MatchTabel({
 								</TableCell>
 
 								{/* ── Players ── */}
-								<TableCell sx={{ py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+								<TableCell sx={{ py: 2 }}>
 									<Stack spacing={1.25}>
 										<Stack spacing={0.4}>
 											<Typography
@@ -263,7 +259,7 @@ export default function MatchTabel({
 								</TableCell>
 
 								{/* ── Set results ── */}
-								<TableCell sx={{ py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+								<TableCell sx={{ py: 2 }}>
 									{isUncounted && match.totalSets === 0 ? (
 										<Typography variant="body2" color="text.secondary">
 											—
@@ -283,7 +279,7 @@ export default function MatchTabel({
 								</TableCell>
 
 								{/* ── Final outcome ── */}
-								<TableCell sx={{ py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+								<TableCell sx={{ py: 2 }}>
 									{isUncounted ? (
 										<Typography variant="body2" color="text.secondary">
 											—
@@ -300,7 +296,7 @@ export default function MatchTabel({
 
 								{/* ── Admin actions ── */}
 								{canShowActions && (
-									<TableCell sx={{ py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+									<TableCell sx={{ py: 2 }}>
 										<Stack direction="row" spacing={0.5}>
 											<IconButton
 												sx={{ borderRadius: 1, background: theme.palette.divider }}

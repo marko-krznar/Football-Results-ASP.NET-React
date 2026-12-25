@@ -16,10 +16,7 @@ export function TeamBannerCard({ teamName, kitType, captainName, playerCount }: 
 			sx={{
 				flex: 1,
 				bgcolor: "background.paper",
-				border: 1,
-				borderColor: "divider",
-				borderRadius: 3,
-				p: 2,
+				p: 3,
 				minWidth: { xs: "100%", sm: 260 },
 			}}
 		>
@@ -59,8 +56,6 @@ export function TeamBannerCard({ teamName, kitType, captainName, playerCount }: 
 							fontWeight: 600,
 							fontSize: "0.72rem",
 							bgcolor: "rgba(255, 255, 255, 0.05)",
-							border: 1,
-							borderColor: "divider",
 							color: "text.primary",
 						}}
 					/>
@@ -109,8 +104,6 @@ export default function TeamMatchupBanner({
 					py: 0.5,
 					borderRadius: 4,
 					bgcolor: "background.paper",
-					border: 1,
-					borderColor: "divider",
 					color: "text.secondary",
 					fontWeight: 800,
 					fontSize: "0.75rem",

@@ -51,8 +51,7 @@ frontend/
 ├── src/
 │   ├── components/    # Dijeljene UI komponente
 │   ├── pages/         # Route komponente (stranice)
-│   ├── redux/         # Redux store i slices
-│   ├── services/      # API pozivi (fetch)
+│   ├── redux/         # Redux store, slices, and RTK Query APIs (api/)
 │   ├── types/         # TypeScript tipovi i sučelja
 │   └── main.tsx       # Entry point
 ├── public/            # Statički aseti

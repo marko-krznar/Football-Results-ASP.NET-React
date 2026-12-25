@@ -4,7 +4,6 @@ import {
 	CardContent,
 	Chip,
 	Container,
-	Divider,
 	Stack,
 	Typography,
 	useMediaQuery,
@@ -64,10 +63,8 @@ export default function Matches() {
 										Detaljan pregled sastava, rezultata po setovima i konačnog ishoda
 									</Typography>
 								</Box>
-								<Chip label={`Prikazano: ${data.length} susreta`} variant="outlined" sx={{ borderColor: "divider" }} />
+								<Chip label={`Prikazano: ${data.length} susreta`} sx={{ bgcolor: "surface.highest" }} />
 							</Stack>
-
-							<Divider />
 
 							{isMobile ? (
 								<MatchesMobileCardList data={data} />

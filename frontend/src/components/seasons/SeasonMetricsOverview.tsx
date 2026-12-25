@@ -31,10 +31,7 @@ export default function SeasonMetricsOverview({
 			<Card
 				sx={{
 					backgroundColor: "background.paper",
-					borderRadius: 4,
 					p: 3.5,
-					border: 1,
-					borderColor: "divider",
 					display: "flex",
 					alignItems: "center",
 					justifyContent: "space-between",
@@ -83,10 +80,7 @@ export default function SeasonMetricsOverview({
 			<Card
 				sx={{
 					backgroundColor: "background.paper",
-					borderRadius: 4,
 					p: 3.5,
-					border: 1,
-					borderColor: "divider",
 					display: "flex",
 					alignItems: "center",
 					justifyContent: "space-between",
@@ -143,10 +137,7 @@ export default function SeasonMetricsOverview({
 			<Card
 				sx={{
 					backgroundColor: "background.paper",
-					borderRadius: 4,
 					p: 3.5,
-					border: 1,
-					borderColor: "divider",
 					display: "flex",
 					alignItems: "center",
 					justifyContent: "space-between",

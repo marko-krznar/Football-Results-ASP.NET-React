@@ -59,7 +59,6 @@ export default function AdminAddTeamMembersTab() {
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
-					borderColor: "divider",
 					borderRadius: "1rem",
 				}}
 			>
@@ -139,8 +138,6 @@ export default function AdminAddTeamMembersTab() {
 												display: "grid",
 												gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
 												backgroundColor: "action.hover",
-												border: "1px solid",
-												borderColor: "divider",
 												padding: 2,
 												gap: 1,
 												borderRadius: "12px",

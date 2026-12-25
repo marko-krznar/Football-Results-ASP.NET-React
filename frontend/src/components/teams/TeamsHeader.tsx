@@ -1,4 +1,4 @@
-import { Box, Chip, Stack, Typography } from "@mui/material";
+import { alpha, Box, Chip, Stack, Typography } from "@mui/material";
 import { TeamBannerCard } from "./TeamMatchupBanner";
 
 interface TeamsHeaderProps {
@@ -33,11 +33,9 @@ export default function TeamsHeader({
 					label={currentSeasonLabel}
 					size="small"
 					sx={{
-						bgcolor: "rgba(56, 189, 248, 0.12)",
-						color: "#38bdf8",
-						border: "1px solid rgba(56, 189, 248, 0.25)",
+						bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
+						color: "primary.main",
 						fontWeight: 600,
-						fontSize: "0.75rem",
 						letterSpacing: "0.05em",
 						"& .MuiChip-label": {
 							px: 1.5,
@@ -49,11 +47,9 @@ export default function TeamsHeader({
 					label={`Ukupno: ${totalPlayers} igrača`}
 					size="small"
 					sx={{
-						bgcolor: "rgba(56, 189, 248, 0.12)",
-						color: "#38bdf8",
-						border: "1px solid rgba(56, 189, 248, 0.25)",
+						bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
+						color: "primary.main",
 						fontWeight: 600,
-						fontSize: "0.75rem",
 						letterSpacing: "0.05em",
 						"& .MuiChip-label": {
 							px: 1.5,
@@ -110,8 +106,6 @@ export default function TeamsHeader({
 							py: 0.25,
 							borderRadius: 4,
 							bgcolor: "background.paper",
-							border: 1,
-							borderColor: "divider",
 							color: "text.secondary",
 							fontWeight: 800,
 							fontSize: "0.7rem",

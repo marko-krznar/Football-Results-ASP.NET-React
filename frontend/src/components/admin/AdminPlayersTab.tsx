@@ -137,7 +137,6 @@ export default function AdminPlayersTab() {
 			<Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", pb: { xs: 2.5, md: 3.5 } }}>
 				<Stack spacing={3}>
 					<Card
-				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
 					borderColor: "divider",

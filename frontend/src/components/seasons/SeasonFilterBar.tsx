@@ -32,9 +32,7 @@ export default function SeasonFilterBar({
 					backgroundColor: "background.paper",
 					borderRadius: "24px",
 					p: 0.5,
-					border: 1,
-					borderColor: "divider",
-				}}
+					}}
 			>
 				{FILTER_OPTIONS.map((tab) => {
 					const selected = statusFilter === tab.key;
