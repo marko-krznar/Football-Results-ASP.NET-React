@@ -25,6 +25,41 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
 
     public async Task<SeasonDto> AddSeason(CreateSeasonDto dto)
     {
+        var seasonType = ValidateAndParseSeason(dto);
+
+        var season = new Season
+        {
+            Year = dto.Year,
+            Type = seasonType,
+            StartDate = dto.StartDate,
+            EndDate = dto.EndDate
+        };
+
+        _context.Seasons.Add(season);
+        await _context.SaveChangesAsync();
+
+        return MapToDto(season);
+    }
+
+    public async Task<SeasonDto> UpdateSeason(int id, UpdateSeasonDto dto)
+    {
+        var season = await _context.Seasons.FindAsync(id)
+            ?? throw new KeyNotFoundException("Season not found.");
+
+        var seasonType = ValidateAndParseSeason(dto);
+
+        season.Year = dto.Year;
+        season.Type = seasonType;
+        season.StartDate = dto.StartDate;
+        season.EndDate = dto.EndDate;
+
+        await _context.SaveChangesAsync();
+
+        return MapToDto(season);
+    }
+
+    private static SeasonType ValidateAndParseSeason(SeasonRequestDto dto)
+    {
         if (!Enum.TryParse<SeasonType>(dto.Type, true, out var seasonType))
         {
             throw new ArgumentException("Invalid season type. Allowed values are 'Spring' or 'Autumn'.");
@@ -45,25 +80,16 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
             throw new ArgumentException("EndDate cannot be earlier than StartDate.");
         }
 
-        var season = new Season
-        {
-            Year = dto.Year,
-            Type = seasonType,
-            StartDate = dto.StartDate,
-            EndDate = dto.EndDate
-        };
-
-        _context.Seasons.Add(season);
-        await _context.SaveChangesAsync();
-
-        return new SeasonDto
-        {
-            Id = season.Id,
-            Year = season.Year,
-            Type = season.Type.ToString(),
-            StartDate = season.StartDate,
-            EndDate = season.EndDate,
-            Name = season.Name
-        };
+        return seasonType;
     }
+
+    private static SeasonDto MapToDto(Season season) => new()
+    {
+        Id = season.Id,
+        Year = season.Year,
+        Type = season.Type.ToString(),
+        StartDate = season.StartDate,
+        EndDate = season.EndDate,
+        Name = season.Name
+    };
 }
