@@ -25,25 +25,7 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
 
     public async Task<SeasonDto> AddSeason(CreateSeasonDto dto)
     {
-        if (!Enum.TryParse<SeasonType>(dto.Type, true, out var seasonType))
-        {
-            throw new ArgumentException("Invalid season type. Allowed values are 'Spring' or 'Autumn'.");
-        }
-
-        if (dto.Year <= 0)
-        {
-            throw new ArgumentException("Year must be a positive value.");
-        }
-
-        if (dto.StartDate == default || dto.EndDate == default)
-        {
-            throw new ArgumentException("StartDate and EndDate must be valid, non-default dates.");
-        }
-
-        if (dto.EndDate < dto.StartDate)
-        {
-            throw new ArgumentException("EndDate cannot be earlier than StartDate.");
-        }
+        var seasonType = ValidateAndParseSeason(dto.Type, dto.Year, dto.StartDate, dto.EndDate);
 
         var season = new Season
         {
@@ -56,14 +38,58 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
         _context.Seasons.Add(season);
         await _context.SaveChangesAsync();
 
-        return new SeasonDto
-        {
-            Id = season.Id,
-            Year = season.Year,
-            Type = season.Type.ToString(),
-            StartDate = season.StartDate,
-            EndDate = season.EndDate,
-            Name = season.Name
-        };
+        return MapToDto(season);
     }
+
+    public async Task<SeasonDto> UpdateSeason(int id, UpdateSeasonDto dto)
+    {
+        var season = await _context.Seasons.FindAsync(id)
+            ?? throw new KeyNotFoundException("Season not found.");
+
+        var seasonType = ValidateAndParseSeason(dto.Type, dto.Year, dto.StartDate, dto.EndDate);
+
+        season.Year = dto.Year;
+        season.Type = seasonType;
+        season.StartDate = dto.StartDate;
+        season.EndDate = dto.EndDate;
+
+        await _context.SaveChangesAsync();
+
+        return MapToDto(season);
+    }
+
+    private static SeasonType ValidateAndParseSeason(string type, int year, DateOnly startDate, DateOnly endDate)
+    {
+        if (!Enum.TryParse<SeasonType>(type, true, out var seasonType))
+        {
+            throw new ArgumentException("Invalid season type. Allowed values are 'Spring' or 'Autumn'.");
+        }
+
+        if (year <= 0)
+        {
+            throw new ArgumentException("Year must be a positive value.");
+        }
+
+        if (startDate == default || endDate == default)
+        {
+            throw new ArgumentException("StartDate and EndDate must be valid, non-default dates.");
+        }
+
+        if (endDate < startDate)
+        {
+            throw new ArgumentException("EndDate cannot be earlier than StartDate.");
+        }
+
+        return seasonType;
+    }
+
+    private static SeasonDto MapToDto(Season season) => new()
+    {
+        Id = season.Id,
+        Year = season.Year,
+        Type = season.Type.ToString(),
+        StartDate = season.StartDate,
+        EndDate = season.EndDate,
+        Name = season.Name
+    };
 }

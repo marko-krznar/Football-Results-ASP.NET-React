@@ -25,4 +25,12 @@ public class SeasonsController(ISeasonsService seasonsService) : ControllerBase
         var season = await _seasonsService.AddSeason(dto);
         return CreatedAtAction(nameof(GetSeasons), new { id = season.Id }, season);
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateSeason(int id, [FromBody] UpdateSeasonDto dto)
+    {
+        var season = await _seasonsService.UpdateSeason(id, dto);
+        return Ok(season);
+    }
 }

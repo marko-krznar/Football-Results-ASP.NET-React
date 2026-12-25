@@ -19,3 +19,11 @@ public class CreateSeasonDto
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }
 }
+
+public class UpdateSeasonDto
+{
+    public int Year { get; set; }
+    public string Type { get; set; } = string.Empty;
+    public DateOnly StartDate { get; set; }
+    public DateOnly EndDate { get; set; }
+}
