@@ -25,7 +25,7 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
 
     public async Task<SeasonDto> AddSeason(CreateSeasonDto dto)
     {
-        var seasonType = ValidateAndParseSeason(dto.Type, dto.Year, dto.StartDate, dto.EndDate);
+        var seasonType = ValidateAndParseSeason(dto);
 
         var season = new Season
         {
@@ -46,7 +46,7 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
         var season = await _context.Seasons.FindAsync(id)
             ?? throw new KeyNotFoundException("Season not found.");
 
-        var seasonType = ValidateAndParseSeason(dto.Type, dto.Year, dto.StartDate, dto.EndDate);
+        var seasonType = ValidateAndParseSeason(dto);
 
         season.Year = dto.Year;
         season.Type = seasonType;
@@ -58,24 +58,24 @@ public class SeasonsService(AppDbContext context) : ISeasonsService
         return MapToDto(season);
     }
 
-    private static SeasonType ValidateAndParseSeason(string type, int year, DateOnly startDate, DateOnly endDate)
+    private static SeasonType ValidateAndParseSeason(SeasonRequestDto dto)
     {
-        if (!Enum.TryParse<SeasonType>(type, true, out var seasonType))
+        if (!Enum.TryParse<SeasonType>(dto.Type, true, out var seasonType))
         {
             throw new ArgumentException("Invalid season type. Allowed values are 'Spring' or 'Autumn'.");
         }
 
-        if (year <= 0)
+        if (dto.Year <= 0)
         {
             throw new ArgumentException("Year must be a positive value.");
         }
 
-        if (startDate == default || endDate == default)
+        if (dto.StartDate == default || dto.EndDate == default)
         {
             throw new ArgumentException("StartDate and EndDate must be valid, non-default dates.");
         }
 
-        if (endDate < startDate)
+        if (dto.EndDate < dto.StartDate)
         {
             throw new ArgumentException("EndDate cannot be earlier than StartDate.");
         }
