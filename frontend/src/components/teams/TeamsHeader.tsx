@@ -33,11 +33,9 @@ export default function TeamsHeader({
 					label={currentSeasonLabel}
 					size="small"
 					sx={{
-						bgcolor: "rgba(56, 189, 248, 0.12)",
-						color: "#38bdf8",
-						border: "1px solid rgba(56, 189, 248, 0.25)",
+						bgcolor: "rgba(144, 202, 249, 0.12)",
+						color: "primary.main",
 						fontWeight: 600,
-						fontSize: "0.75rem",
 						letterSpacing: "0.05em",
 						"& .MuiChip-label": {
 							px: 1.5,
@@ -49,11 +47,9 @@ export default function TeamsHeader({
 					label={`Ukupno: ${totalPlayers} igrača`}
 					size="small"
 					sx={{
-						bgcolor: "rgba(56, 189, 248, 0.12)",
-						color: "#38bdf8",
-						border: "1px solid rgba(56, 189, 248, 0.25)",
+						bgcolor: "rgba(144, 202, 249, 0.12)",
+						color: "primary.main",
 						fontWeight: 600,
-						fontSize: "0.75rem",
 						letterSpacing: "0.05em",
 						"& .MuiChip-label": {
 							px: 1.5,

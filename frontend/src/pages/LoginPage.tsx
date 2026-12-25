@@ -44,8 +44,8 @@ export default function LoginPage() {
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "center",
-				background:
-					"radial-gradient(ellipse at 50% 0%, rgba(25, 118, 210, 0.15) 0%, transparent 60%), #0E0F0E",
+				background: (theme) =>
+					`radial-gradient(ellipse at 50% 0%, rgba(144, 202, 249, 0.14) 0%, transparent 60%), ${theme.palette.surface.main}`,
 				position: "relative",
 				overflow: "hidden",
 				"&::before": {
@@ -58,25 +58,23 @@ export default function LoginPage() {
 					height: "600px",
 					borderRadius: "50%",
 					background:
-						"radial-gradient(circle, rgba(25, 118, 210, 0.08) 0%, transparent 70%)",
+						"radial-gradient(circle, rgba(144, 202, 249, 0.08) 0%, transparent 70%)",
 					pointerEvents: "none",
 				},
 			}}
 		>
 			<Container maxWidth="xs">
 				<Box
-					sx={{
+					sx={(theme) => ({
 						display: "flex",
 						flexDirection: "column",
 						alignItems: "center",
 						gap: 3,
-						backgroundColor: "rgba(255,255,255,0.04)",
-						border: "1px solid rgba(255,255,255,0.08)",
-						borderRadius: "1.5rem",
+						backgroundColor: theme.palette.surface.high,
+						borderRadius: { xs: "1.5rem", sm: theme.radii.card },
 						padding: { xs: "2rem 1.5rem", sm: "3rem 2.5rem" },
-						backdropFilter: "blur(20px)",
-						boxShadow: "0 24px 64px rgba(0,0,0,0.5)",
-					}}
+						boxShadow: "0px 24px 48px rgba(0,0,0,0.4)",
+					})}
 				>
 					{/* Logo */}
 					<Box
@@ -88,27 +86,25 @@ export default function LoginPage() {
 						}}
 					>
 						<Box
-							sx={{
+							sx={(theme) => ({
 								width: 64,
 								height: 64,
-								borderRadius: "50%",
-								background:
-									"linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+								borderRadius: theme.radii.pill,
+								background: theme.gradients.primaryAction,
 								display: "flex",
 								alignItems: "center",
 								justifyContent: "center",
-								boxShadow: "0 8px 24px rgba(25, 118, 210, 0.4)",
 								mb: 0.5,
-							}}
+							})}
 						>
 							<SportsSoccerIcon
-								sx={{ fontSize: "2rem", color: "#fff" }}
+								sx={{ fontSize: "2rem", color: "primary.contrastText" }}
 							/>
 						</Box>
 						<Typography
 							variant="h5"
 							fontWeight={700}
-							sx={{ color: "#fff", letterSpacing: "-0.5px" }}
+							sx={{ color: "text.primary", letterSpacing: "-0.5px" }}
 						>
 							HPD PRSTEN
 						</Typography>
@@ -165,13 +161,12 @@ export default function LoginPage() {
 						{errorMsg && (
 							<Alert
 								severity="error"
-								sx={{
-									borderRadius: "0.75rem",
-									backgroundColor: "rgba(211, 47, 47, 0.12)",
-									border: "1px solid rgba(211, 47, 47, 0.3)",
-									color: "#f48fb1",
-									"& .MuiAlert-icon": { color: "#f44336" },
-								}}
+								sx={(theme) => ({
+									borderRadius: theme.radii.md,
+									backgroundColor: "rgba(240, 121, 112, 0.12)",
+									color: theme.palette.error.main,
+									"& .MuiAlert-icon": { color: theme.palette.error.main },
+								})}
 							>
 								{errorMsg}
 							</Alert>
@@ -188,27 +183,6 @@ export default function LoginPage() {
 							autoComplete="email"
 							autoFocus
 							size="small"
-							sx={{
-								"& .MuiOutlinedInput-root": {
-									borderRadius: "0.75rem",
-									backgroundColor: "rgba(255,255,255,0.05)",
-									"& fieldset": {
-										borderColor: "rgba(255,255,255,0.1)",
-									},
-									"&:hover fieldset": {
-										borderColor: "rgba(255,255,255,0.25)",
-									},
-									"&.Mui-focused fieldset": {
-										borderColor: "#1976d2",
-									},
-								},
-								"& .MuiInputLabel-root": {
-									color: "rgba(255,255,255,0.4)",
-								},
-								"& .MuiInputBase-input": {
-									color: "#fff",
-								},
-							}}
 						/>
 
 						<TextField
@@ -229,7 +203,7 @@ export default function LoginPage() {
 											onClick={() => setShowPassword((v) => !v)}
 											edge="end"
 											size="small"
-											sx={{ color: "rgba(255,255,255,0.4)" }}
+											sx={{ color: "text.secondary" }}
 										>
 											{showPassword ? (
 												<VisibilityOff fontSize="small" />
@@ -239,27 +213,6 @@ export default function LoginPage() {
 										</IconButton>
 									</InputAdornment>
 								),
-							}}
-							sx={{
-								"& .MuiOutlinedInput-root": {
-									borderRadius: "0.75rem",
-									backgroundColor: "rgba(255,255,255,0.05)",
-									"& fieldset": {
-										borderColor: "rgba(255,255,255,0.1)",
-									},
-									"&:hover fieldset": {
-										borderColor: "rgba(255,255,255,0.25)",
-									},
-									"&.Mui-focused fieldset": {
-										borderColor: "#1976d2",
-									},
-								},
-								"& .MuiInputLabel-root": {
-									color: "rgba(255,255,255,0.4)",
-								},
-								"& .MuiInputBase-input": {
-									color: "#fff",
-								},
 							}}
 						/>
 
@@ -271,33 +224,11 @@ export default function LoginPage() {
 							disabled={isLoading}
 							sx={{
 								mt: 1,
-								borderRadius: "0.75rem",
-								padding: "0.75rem",
-								fontWeight: 600,
-								fontSize: "0.95rem",
-								background:
-									"linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
-								boxShadow: "0 4px 16px rgba(25, 118, 210, 0.35)",
-								textTransform: "none",
-								letterSpacing: "0.02em",
-								transition: "all 0.2s ease",
-								"&:hover": {
-									background:
-										"linear-gradient(135deg, #1e88e5 0%, #1976d2 100%)",
-									boxShadow: "0 6px 20px rgba(25, 118, 210, 0.5)",
-									transform: "translateY(-1px)",
-								},
-								"&:active": {
-									transform: "translateY(0)",
-								},
-								"&.Mui-disabled": {
-									background: "rgba(255,255,255,0.1)",
-									color: "rgba(255,255,255,0.3)",
-								},
+								py: 1.5,
 							}}
 						>
 							{isLoading ? (
-								<CircularProgress size={20} sx={{ color: "#fff" }} />
+								<CircularProgress size={20} sx={{ color: "primary.contrastText" }} />
 							) : (
 								"Prijava"
 							)}

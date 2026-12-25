@@ -74,8 +74,7 @@ function LandingTerminResults({
 						flexDirection: "column",
 						flexGrow: 1,
 						gap: "2rem",
-						backgroundColor: "#1D2126",
-						border: "2px solid #344551",
+						backgroundColor: theme.palette.surface.highest,
 					}}
 				>
 					<Typography variant="body1" textAlign="center" color={theme.palette.primary.main}>

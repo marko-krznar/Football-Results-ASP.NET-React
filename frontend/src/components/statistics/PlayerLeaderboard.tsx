@@ -49,9 +49,6 @@ export default function PlayerLeaderboard({ title, description, players, countTy
 				height: "100%",
 				display: "flex",
 				flexDirection: "column",
-				backgroundColor: "background.paper",
-				border: 1,
-				borderColor: "divider",
 			}}
 		>
 			<CardContent sx={{ p: 3, "&:last-child": { pb: 3 } }}>

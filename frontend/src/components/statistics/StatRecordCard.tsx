@@ -19,9 +19,6 @@ export default function StatRecordCard({
 				height: "100%",
 				display: "flex",
 				flexDirection: "column",
-				backgroundColor: "background.paper",
-				border: 1,
-				borderColor: "divider",
 			}}
 		>
 			<CardContent
