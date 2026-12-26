@@ -100,7 +100,7 @@ export default function TeamMatchupBanner({
 				sx={{
 					px: 1.5,
 					py: 0.5,
-					borderRadius: (t) => t.radii.pill,
+					borderRadius: (t) => t.radii?.pill,
 					bgcolor: "background.paper",
 					color: "text.secondary",
 					fontWeight: 800,

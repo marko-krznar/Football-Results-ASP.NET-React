@@ -46,7 +46,7 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 					left: 10,
 					px: 1,
 					py: 0.2,
-					borderRadius: (t) => t.radii.pill,
+					borderRadius: (t) => t.radii?.pill,
 					fontWeight: 700,
 					letterSpacing: "0.05em",
 					textTransform: "uppercase",
