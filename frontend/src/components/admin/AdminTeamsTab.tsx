@@ -6,10 +6,6 @@ import {
 	CardContent,
 	Checkbox,
 	CircularProgress,
-	Dialog,
-	DialogActions,
-	DialogContent,
-	DialogTitle,
 	FormControlLabel,
 	IconButton,
 	MenuItem,
@@ -24,6 +20,7 @@ import {
 	TextField,
 	Typography,
 } from "@mui/material";
+import { AppDialog } from "../common/AppDialog";
 import EditIcon from "@mui/icons-material/Edit";
 import GroupIcon from "@mui/icons-material/Group";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -283,67 +280,83 @@ export default function AdminTeamsTab() {
 			</Card>
 
 			{/* Edit Team Details Dialog */}
-			<Dialog open={editTeamModalOpen} onClose={handleCloseEditTeam} maxWidth="xs" fullWidth>
-				<DialogTitle>Uredi ekipu</DialogTitle>
-				<Box component="form" onSubmit={handleEditTeamSubmit}>
-					<DialogContent>
-						<Stack spacing={2} sx={{ mt: 1 }}>
-							{editTeamError && <Alert severity="error">{editTeamError}</Alert>}
-							<TextField
-								label="Naziv ekipe"
-								value={editName}
-								onChange={(e) => setEditName(e.target.value)}
-								fullWidth
-								required
-							/>
-							<TextField
-								select
-								label="Sezona (Godina)"
-								value={editSeasonId}
-								onChange={(e) => setEditSeasonId(Number(e.target.value))}
-								fullWidth
-								required
-							>
-								{seasonsList?.map((season) => (
-									<MenuItem key={season.id} value={season.id}>
-										{season.name}
-									</MenuItem>
-								))}
-							</TextField>
-							<TextField
-								select
-								label="Kapetan"
-								value={editCaptainId}
-								onChange={(e) => setEditCaptainId(Number(e.target.value))}
-								fullWidth
-								required
-							>
-								{playersList?.map((player) => (
-									<MenuItem key={player.id} value={player.id}>
-										{player.name}
-									</MenuItem>
-								))}
-							</TextField>
-						</Stack>
-					</DialogContent>
-					<DialogActions>
+			<AppDialog
+				open={editTeamModalOpen}
+				onClose={handleCloseEditTeam}
+				title="Uredi ekipu"
+				maxWidth="xs"
+				actions={
+					<>
 						<Button onClick={handleCloseEditTeam} variant="outlined">
 							Odustani
 						</Button>
-						<Button type="submit" variant="contained" color="primary" disabled={isUpdatingTeam}>
+						<Button
+							type="submit"
+							form="edit-team-form"
+							variant="contained"
+							color="primary"
+							disabled={isUpdatingTeam}
+						>
 							{isUpdatingTeam ? <CircularProgress size={24} /> : "Spremi promjene"}
 						</Button>
-					</DialogActions>
+					</>
+				}
+			>
+				<Box id="edit-team-form" component="form" onSubmit={handleEditTeamSubmit}>
+					<Stack spacing={2} sx={{ mt: 1 }}>
+						{editTeamError && <Alert severity="error">{editTeamError}</Alert>}
+						<TextField
+							label="Naziv ekipe"
+							value={editName}
+							onChange={(e) => setEditName(e.target.value)}
+							fullWidth
+							required
+						/>
+						<TextField
+							select
+							label="Sezona (Godina)"
+							value={editSeasonId}
+							onChange={(e) => setEditSeasonId(Number(e.target.value))}
+							fullWidth
+							required
+						>
+							{seasonsList?.map((season) => (
+								<MenuItem key={season.id} value={season.id}>
+									{season.name}
+								</MenuItem>
+							))}
+						</TextField>
+						<TextField
+							select
+							label="Kapetan"
+							value={editCaptainId}
+							onChange={(e) => setEditCaptainId(Number(e.target.value))}
+							fullWidth
+							required
+						>
+							{playersList?.map((player) => (
+								<MenuItem key={player.id} value={player.id}>
+									{player.name}
+								</MenuItem>
+							))}
+						</TextField>
+					</Stack>
 				</Box>
-			</Dialog>
+			</AppDialog>
 
 			{/* Manage Team Roster Modal */}
-			<Dialog open={rosterModalOpen} onClose={handleCloseRosterModal} maxWidth="sm" fullWidth>
-				<DialogTitle>
-					Igrači ekipe - {selectedRosterTeam?.name} ({selectedRosterTeam?.seasonName})
-				</DialogTitle>
-				<DialogContent dividers>
-					<Stack spacing={3}>
+			<AppDialog
+				open={rosterModalOpen}
+				onClose={handleCloseRosterModal}
+				title={`Igrači ekipe - ${selectedRosterTeam?.name} (${selectedRosterTeam?.seasonName})`}
+				maxWidth="sm"
+				actions={
+					<Button onClick={handleCloseRosterModal} variant="outlined">
+						Zatvori
+					</Button>
+				}
+			>
+				<Stack spacing={3}>
 						{rosterError && <Alert severity="error">{rosterError}</Alert>}
 
 						<Box>
@@ -438,25 +451,22 @@ export default function AdminTeamsTab() {
 							)}
 						</Box>
 					</Stack>
-				</DialogContent>
-				<DialogActions>
-					<Button onClick={handleCloseRosterModal} variant="outlined">
-						Zatvori
-					</Button>
-				</DialogActions>
-			</Dialog>
+			</AppDialog>
 			</Box>
 
-			<Dialog open={addTeamModalOpen} onClose={() => setAddTeamModalOpen(false)} fullWidth maxWidth="sm">
-				<DialogContent sx={{ pt: 3 }}>
-					<AdminAddTeamTab />
-				</DialogContent>
-				<DialogActions>
+			<AppDialog
+				open={addTeamModalOpen}
+				onClose={() => setAddTeamModalOpen(false)}
+				title="Nova ekipa"
+				maxWidth="sm"
+				actions={
 					<Button onClick={() => setAddTeamModalOpen(false)} variant="outlined">
 						Zatvori
 					</Button>
-				</DialogActions>
-			</Dialog>
+				}
+			>
+				<AdminAddTeamTab />
+			</AppDialog>
 		</Stack>
 	);
 }
