@@ -26,7 +26,7 @@ function LandingTotalResultCard({ firstTeam, secondTeam }: LandingTotalResultCar
 			}}
 		>
 			<CardContent>
-				<Typography variant="subtitle2" textAlign="center" color={theme.palette.primary.main}>
+				<Typography variant="h4" textAlign="center" color={theme.palette.primary.main}>
 					Ukupni rezultat
 				</Typography>
 				<Box display="flex" justifyContent="center" alignItems="center" gap={4}>
@@ -56,7 +56,7 @@ function LandingTotalResultCard({ firstTeam, secondTeam }: LandingTotalResultCar
 							{secondTeam.teamName}
 						</Typography>
 					</Box>
-					<Typography variant="subtitle2" component="p">
+					<Typography variant="h4" component="p">
 						-
 					</Typography>
 					<Box display="flex" flexDirection="column" justifyContent="center" gap={2}>

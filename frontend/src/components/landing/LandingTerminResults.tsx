@@ -115,7 +115,7 @@ function LandingTerminResults({
 								Crni
 							</Typography>
 						</Box>
-						<Typography variant="subtitle2" textAlign="center">
+						<Typography variant="h4" textAlign="center">
 							:
 						</Typography>
 						<Box>

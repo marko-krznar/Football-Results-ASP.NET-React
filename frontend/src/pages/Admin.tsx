@@ -174,7 +174,7 @@ export default function Admin() {
 											variant="outlined"
 											sx={{
 												height: 20,
-												fontSize: "0.65rem",
+												typography: "micro",
 												fontWeight: 700,
 												letterSpacing: "0.08em",
 											}}
@@ -204,13 +204,14 @@ export default function Admin() {
 										onClick={(e) => setSeasonAnchorEl(e.currentTarget)}
 										startIcon={
 											<FiberManualRecordIcon
-												sx={{ fontSize: "0.5rem !important", color: "success.main" }}
+												fontSize="small"
+												sx={{ color: "success.main" }}
 											/>
 										}
 										endIcon={
 											<KeyboardArrowDownIcon
+												fontSize="small"
 												sx={{
-													fontSize: "1rem !important",
 													transition: "transform 0.2s",
 													transform: seasonAnchorEl ? "rotate(180deg)" : "rotate(0deg)",
 												}}
@@ -220,7 +221,7 @@ export default function Admin() {
 											color: "text.primary",
 											textTransform: "uppercase",
 											fontWeight: 500,
-											fontSize: "0.8rem",
+											typography: "caption",
 											letterSpacing: "0.06em",
 											borderRadius: "20px",
 											px: 1.5,
@@ -279,7 +280,7 @@ export default function Admin() {
 											sx={{
 												width: 24,
 												height: 24,
-												fontSize: "0.75rem",
+												typography: "caption",
 												bgcolor: "primary.main",
 												color: "primary.contrastText",
 												fontWeight: 700,
@@ -318,7 +319,7 @@ export default function Admin() {
 									px: 1.5,
 									py: 0.65,
 									fontWeight: 500,
-									fontSize: "0.82rem",
+									typography: "caption",
 									"&:hover": {
 										borderColor: "text.primary",
 										color: "text.primary",
@@ -419,7 +420,7 @@ export default function Admin() {
 															fontSize: "0.92rem",
 														}}
 														secondaryTypographyProps={{
-															fontSize: "0.75rem",
+															typography: "caption",
 															color: "text.secondary",
 															noWrap: true,
 														}}

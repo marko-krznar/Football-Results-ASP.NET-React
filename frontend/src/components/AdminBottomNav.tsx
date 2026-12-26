@@ -74,11 +74,11 @@ export default function AdminBottomNav() {
 							},
 							"& .MuiBottomNavigationAction-label": {
 								...t.typography.caption,
-								fontSize: "0.72rem",
+								typography: "micro",
 								fontWeight: 500,
 								"&.Mui-selected": {
 									...t.typography.caption,
-									fontSize: "0.72rem",
+									typography: "micro",
 									fontWeight: 700,
 								},
 							},

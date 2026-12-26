@@ -69,7 +69,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 						/>
 					) : (
 						<Chip
-							icon={<CheckCircleOutlineIcon sx={{ fontSize: "1rem !important", color: "inherit" }} />}
+							icon={<CheckCircleOutlineIcon fontSize="small" color="inherit" />}
 							label="Završena sezona"
 							size="small"
 							sx={{

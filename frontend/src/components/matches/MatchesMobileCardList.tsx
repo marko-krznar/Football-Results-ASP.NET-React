@@ -145,12 +145,12 @@ export default function MatchesMobileCardList({
 						sx={{
 							width: "100%",
 							borderRadius: 3,
-							p: "16px !important",
+							p: 2,
 							backgroundColor: isUncounted ? "action.hover" : "background.paper",
 							borderColor: isUncounted ? "warning.main" : "divider",
 						}}
 					>
-						<CardContent sx={{ p: "0 !important", gap: 2, display: "flex", flexDirection: "column" }}>
+						<CardContent sx={{ gap: 2, display: "flex", flexDirection: "column" }}>
 							{/* Header: Date + Status Badge and Admin Actions */}
 							<Stack direction="row" justifyContent="space-between" alignItems="flex-start">
 								<Box>
@@ -169,7 +169,7 @@ export default function MatchesMobileCardList({
 												label="Ne broji se"
 												color="warning"
 												variant="outlined"
-												sx={{ height: 22, fontSize: "0.72rem", fontWeight: "bold" }}
+												sx={{ height: 22, typography: "micro", fontWeight: "bold" }}
 											/>
 										)}
 									</Stack>

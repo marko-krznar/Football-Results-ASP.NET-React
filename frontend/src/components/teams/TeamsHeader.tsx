@@ -108,7 +108,7 @@ export default function TeamsHeader({
 							bgcolor: "background.paper",
 							color: "text.secondary",
 							fontWeight: 800,
-							fontSize: "0.7rem",
+							typography: "micro",
 							textTransform: "uppercase",
 							letterSpacing: "0.08em",
 							flexShrink: 0,

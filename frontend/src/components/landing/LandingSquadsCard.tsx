@@ -17,7 +17,7 @@ function LandingSquadsCard({
 				}}
 			>
 				<Stack alignItems={"center"} gap={4} flexBasis={"50%"}>
-					<Typography variant="subtitle2">Crni</Typography>
+					<Typography variant="h4">Crni</Typography>
 					<Stack direction="row" justifyContent="center" flexWrap="wrap" gap={2}>
 						{secondTeamPlayers?.map((player) => {
 							// if (player.name === "Ante") {
@@ -78,7 +78,7 @@ function LandingSquadsCard({
 					}}
 				/>
 				<Stack alignItems={"center"} gap={4} flexBasis={"50%"}>
-					<Typography variant="subtitle2">Bijeli</Typography>
+					<Typography variant="h4">Bijeli</Typography>
 					<Stack direction="row" justifyContent="center" flexWrap="wrap" gap={2}>
 						{firstTeamPlayers?.map((player) => {
 							// if (player.isCaptain) {
