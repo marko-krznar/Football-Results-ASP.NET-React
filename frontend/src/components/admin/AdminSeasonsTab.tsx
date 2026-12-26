@@ -160,7 +160,7 @@ export default function AdminSeasonsTab() {
 					startIcon={<AddIcon />}
 					onClick={handleOpenAdd}
 					sx={{
-						borderRadius: "20px",
+						borderRadius: (t) => t.radii.lg,
 						px: 2.5,
 						py: 1,
 						fontWeight: 600,
@@ -178,7 +178,7 @@ export default function AdminSeasonsTab() {
 					sx={{
 						backgroundColor: "background.paper",
 						borderColor: "divider",
-						borderRadius: "1rem",
+						borderRadius: (t) => t.radii.md,
 					}}
 				>
 					<CardContent>

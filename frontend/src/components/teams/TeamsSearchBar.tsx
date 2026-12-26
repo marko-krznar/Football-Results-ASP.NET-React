@@ -27,7 +27,6 @@ export default function TeamsSearchBar({ searchQuery, onSearchChange }: TeamsSea
 					maxWidth: { xs: "100%", sm: 360 },
 					flexGrow: 1,
 					"& .MuiOutlinedInput-root": {
-						borderRadius: 6,
 						bgcolor: "background.paper",
 						"& fieldset": {
 						},

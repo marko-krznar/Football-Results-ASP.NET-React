@@ -70,7 +70,7 @@ export default function AdminAddTeamTab() {
 			<Card
 				sx={{
 					backgroundColor: "background.paper",
-					borderRadius: "1rem",
+					borderRadius: (t) => t.radii.md,
 				}}
 			>
 				<CardContent>
@@ -156,7 +156,7 @@ export default function AdminAddTeamTab() {
 									disabled={isAdding}
 									sx={{
 										mt: 2,
-										borderRadius: "20px",
+										borderRadius: (t) => t.radii.lg,
 										px: 3,
 										fontWeight: 600,
 										textTransform: "none",

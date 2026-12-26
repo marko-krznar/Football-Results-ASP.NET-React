@@ -183,7 +183,7 @@ export default function AdminTeamsTab() {
 					startIcon={<AddIcon />}
 					onClick={() => setAddTeamModalOpen(true)}
 					sx={{
-						borderRadius: "20px",
+						borderRadius: (t) => t.radii.lg,
 						px: 2.5,
 						py: 1,
 						fontWeight: 600,
@@ -200,7 +200,7 @@ export default function AdminTeamsTab() {
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
-					borderRadius: "1rem",
+					borderRadius: (t) => t.radii.md,
 				}}
 			>
 				<CardContent>
@@ -246,7 +246,7 @@ export default function AdminTeamsTab() {
 														startIcon={<EditIcon />}
 														onClick={() => handleOpenEditTeam(team)}
 														sx={{
-															borderRadius: "16px",
+															borderRadius: (t) => t.radii.md,
 															textTransform: "none",
 															color: "text.primary",
 															"&:hover": { borderColor: "text.primary" },
@@ -261,7 +261,7 @@ export default function AdminTeamsTab() {
 														startIcon={<GroupIcon />}
 														onClick={() => handleOpenRosterModal(team)}
 														sx={{
-															borderRadius: "16px",
+															borderRadius: (t) => t.radii.md,
 															textTransform: "none",
 															fontWeight: 600,
 														}}
@@ -411,7 +411,7 @@ export default function AdminTeamsTab() {
 											overflowY: "auto",
 											p: 1,
 											backgroundColor: "surface.low",
-											borderRadius: 1,
+											borderRadius: (t) => t.radii.md,
 										}}
 									>
 										{availablePlayersToAdd.map((player) => (

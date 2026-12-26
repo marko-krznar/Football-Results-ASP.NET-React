@@ -111,7 +111,7 @@ export default function ExpensesMobileCardList({
 					color="primary"
 					startIcon={<TuneIcon />}
 					sx={{
-						borderRadius: "9999px",
+						borderRadius: (t) => t.radii.pill,
 					}}
 				>
 					Filteri
@@ -300,7 +300,7 @@ export default function ExpensesMobileCardList({
 												size="small"
 												aria-label="edit"
 												color="primary"
-												sx={{ background: theme.palette.divider, borderRadius: "4px" }}
+												sx={{ background: theme.palette.divider, borderRadius: theme.radii.md }}
 												onClick={() => onEdit(expense)}
 											>
 												<EditIcon fontSize="small" />
@@ -309,7 +309,7 @@ export default function ExpensesMobileCardList({
 												size="small"
 												aria-label="delete"
 												color="error"
-												sx={{ background: theme.palette.divider, borderRadius: "4px" }}
+												sx={{ background: theme.palette.divider, borderRadius: theme.radii.md }}
 												onClick={() => expense.id && onDelete(expense.id)}
 											>
 												<DeleteIcon fontSize="small" />

@@ -55,6 +55,7 @@ declare module "@mui/material/styles" {
 	interface Radii {
 		card: string;
 		container: string;
+		lg: string;
 		md: string;
 		pill: string;
 	}
@@ -149,6 +150,7 @@ const baseTheme = createTheme({
 	radii: {
 		card: "2rem",
 		container: "3rem",
+		lg: "1.25rem",
 		md: "1rem",
 		pill: "9999px",
 	},

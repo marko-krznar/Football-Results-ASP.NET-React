@@ -128,7 +128,7 @@ export default function AdminExpensesTab() {
 					startIcon={<AddIcon />}
 					onClick={handleOpenAdd}
 					sx={{
-						borderRadius: "20px",
+						borderRadius: (t) => t.radii.lg,
 						px: 2.5,
 						py: 1,
 						fontWeight: 600,

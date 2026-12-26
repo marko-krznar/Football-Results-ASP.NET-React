@@ -35,7 +35,6 @@ export function TeamBannerCard({ teamName, kitType, captainName, playerCount }: 
 								typography: "micro",
 								fontWeight: 700,
 								letterSpacing: "0.04em",
-								borderRadius: 1,
 								bgcolor: "rgba(255, 255, 255, 0.08)",
 								color: "text.secondary",
 							}}
@@ -52,7 +51,6 @@ export function TeamBannerCard({ teamName, kitType, captainName, playerCount }: 
 						label={`${playerCount} igrača`}
 						size="small"
 						sx={{
-							borderRadius: 6,
 							fontWeight: 600,
 							typography: "micro",
 							bgcolor: "rgba(255, 255, 255, 0.05)",
@@ -102,7 +100,7 @@ export default function TeamMatchupBanner({
 				sx={{
 					px: 1.5,
 					py: 0.5,
-					borderRadius: 4,
+					borderRadius: (t) => t.radii?.pill,
 					bgcolor: "background.paper",
 					color: "text.secondary",
 					fontWeight: 800,

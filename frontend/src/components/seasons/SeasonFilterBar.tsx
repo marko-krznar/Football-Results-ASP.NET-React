@@ -30,7 +30,7 @@ export default function SeasonFilterBar({
 				sx={{
 					display: "flex",
 					backgroundColor: "background.paper",
-					borderRadius: "24px",
+					borderRadius: (t) => t.radii.card,
 					p: 0.5,
 					}}
 			>
@@ -44,7 +44,6 @@ export default function SeasonFilterBar({
 							sx={{
 								textTransform: "none",
 								fontWeight: selected ? 700 : 500,
-								borderRadius: "20px",
 								px: 2,
 								py: 0.5,
 								color: selected ? "text.primary" : "text.secondary",

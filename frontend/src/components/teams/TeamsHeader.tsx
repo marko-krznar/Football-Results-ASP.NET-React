@@ -104,7 +104,7 @@ export default function TeamsHeader({
 						sx={{
 							px: 1.25,
 							py: 0.25,
-							borderRadius: 4,
+							borderRadius: (t) => t.radii?.pill,
 							bgcolor: "background.paper",
 							color: "text.secondary",
 							fontWeight: 800,

@@ -59,7 +59,7 @@ export default function AdminAddTeamMembersTab() {
 				variant="outlined"
 				sx={{
 					backgroundColor: "background.paper",
-					borderRadius: "1rem",
+					borderRadius: (t) => t.radii.md,
 				}}
 			>
 				<CardContent>
@@ -140,7 +140,7 @@ export default function AdminAddTeamMembersTab() {
 												backgroundColor: "action.hover",
 												padding: 2,
 												gap: 1,
-												borderRadius: "12px",
+												borderRadius: (t) => t.radii.md,
 											}}
 										>
 											{playersList.map((player) => (
@@ -178,7 +178,7 @@ export default function AdminAddTeamMembersTab() {
 										disabled={isAdding}
 										sx={{
 											mt: 2,
-											borderRadius: "20px",
+											borderRadius: (t) => t.radii.lg,
 											px: 3,
 											fontWeight: 600,
 											textTransform: "none",

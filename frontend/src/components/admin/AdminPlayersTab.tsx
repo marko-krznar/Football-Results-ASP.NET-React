@@ -119,7 +119,7 @@ export default function AdminPlayersTab() {
 						setAddModalOpen(true);
 					}}
 					sx={{
-						borderRadius: "20px",
+						borderRadius: (t) => t.radii.lg,
 						px: 2.5,
 						py: 1,
 						fontWeight: 600,
@@ -137,7 +137,7 @@ export default function AdminPlayersTab() {
 				sx={{
 					backgroundColor: "background.paper",
 					borderColor: "divider",
-					borderRadius: "1rem",
+					borderRadius: (t) => t.radii.md,
 				}}
 			>
 				<CardContent>
