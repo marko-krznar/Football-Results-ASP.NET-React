@@ -120,7 +120,7 @@ export default function LoginPage() {
 								color: "rgba(255,255,255,0.4)",
 								letterSpacing: "0.08em",
 								textTransform: "uppercase",
-								fontSize: "0.7rem",
+								typography: "micro",
 							}}
 						>
 							Admin portal

@@ -53,7 +53,7 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 					bgcolor: isWhiteTeam ? "text.primary" : "surface.highest",
 					color: isWhiteTeam ? "surface.main" : "text.primary",
 					lineHeight: 1.3,
-					fontSize: "0.65rem",
+					typography: "micro",
 				}}
 			>
 				{isWhiteTeam ? "Bijeli" : "Crni"}
@@ -98,7 +98,7 @@ export default function PlayerCard({ player, teamType, appearances = 0 }: Player
 				label={getAppearancesLabel(appearances)}
 				sx={{
 					height: 22,
-					fontSize: "0.72rem",
+					typography: "micro",
 					fontWeight: 600,
 					borderRadius: 4,
 					bgcolor: "rgba(255, 255, 255, 0.05)",

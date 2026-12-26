@@ -30,7 +30,7 @@ export default function MainNav() {
 							color: active ? "text.primary" : "text.secondary",
 							fontWeight: active ? 600 : 400,
 							textTransform: "uppercase",
-							fontSize: "0.8rem",
+							typography: "caption",
 							letterSpacing: "0.06em",
 							borderRadius: "20px",
 							px: 2,

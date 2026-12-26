@@ -21,21 +21,21 @@ function MatchesIntro({ season, totalMatches }: MatchesIntroProps) {
 				{/* Chips row */}
 				<Stack direction="row" flexWrap="wrap" gap={1}>
 					<Chip
-						icon={<FiberManualRecordIcon sx={{ fontSize: "0.6rem !important", color: "success.main !important" }} />}
+						icon={<FiberManualRecordIcon fontSize="small" color="success" />}
 						label="Sezona u tijeku"
 						size="small"
 						variant="filled"
 						sx={{ bgcolor: "surface.highest" }}
 					/>
 					<Chip
-						icon={<AccessTimeIcon sx={{ fontSize: "0.9rem !important" }} />}
+						icon={<AccessTimeIcon fontSize="small" />}
 						label="Ponedjeljkom u 19:00h"
 						size="small"
 						variant="filled"
 						sx={{ bgcolor: "surface.highest" }}
 					/>
 					<Chip
-						icon={<LocationOnIcon sx={{ fontSize: "0.9rem !important" }} />}
+						icon={<LocationOnIcon fontSize="small" />}
 						label="ŠD Hotanj"
 						size="small"
 						variant="filled"
