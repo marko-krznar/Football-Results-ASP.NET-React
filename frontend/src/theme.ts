@@ -1,5 +1,8 @@
 import { alpha, createTheme, responsiveFontSizes } from "@mui/material";
 
+const TEXT_PRIMARY = "#FFFFFF";
+const TEXT_SECONDARY = "#ADAAAA";
+
 declare module "@mui/material/styles" {
 	interface SurfacePalette {
 		main: string;
@@ -36,6 +39,10 @@ declare module "@mui/material/styles" {
 		outlineVariant?: string;
 	}
 
+	/**
+	 * Velocity layout spacing scale in rem.
+	 * Use `theme.spacing()` for fine-grained 8px steps.
+	 */
 	interface CustomSpacing {
 		1: string;
 		4: string;
@@ -75,6 +82,20 @@ declare module "@mui/material/styles" {
 		gradients?: Gradients;
 		glass?: Glass;
 	}
+
+	interface TypographyVariants {
+		micro: React.CSSProperties;
+	}
+
+	interface TypographyVariantsOptions {
+		micro?: React.CSSProperties;
+	}
+}
+
+declare module "@mui/material/Typography" {
+	interface TypographyPropsVariantOverrides {
+		micro: true;
+	}
 }
 
 const baseTheme = createTheme({
@@ -112,8 +133,8 @@ const baseTheme = createTheme({
 			bright: "#2C2C2C",
 		},
 		text: {
-			primary: "#FFFFFF",
-			secondary: "#ADAAAA",
+			primary: TEXT_PRIMARY,
+			secondary: TEXT_SECONDARY,
 		},
 		divider: "rgba(255, 255, 255, 0.08)",
 		outlineVariant: "rgba(255, 255, 255, 0.15)",
@@ -185,8 +206,15 @@ const baseTheme = createTheme({
 		},
 		subtitle2: {
 			fontFamily: '"Lexend", sans-serif',
-			fontSize: "2rem",
-			color: "#FFFFFF",
+			fontSize: "0.875rem",
+			fontWeight: 500,
+			color: TEXT_PRIMARY,
+		},
+		micro: {
+			fontFamily: '"Lexend", sans-serif',
+			fontSize: "0.7rem",
+			lineHeight: 1.3,
+			fontWeight: 500,
 		},
 		body1: {
 			fontFamily: '"Lexend", sans-serif',

@@ -54,7 +54,7 @@ const TH_SX = {
 	fontWeight: 700,
 	textTransform: "uppercase" as const,
 	letterSpacing: "0.08em",
-	fontSize: "0.7rem",
+	typography: "micro",
 	color: "text.secondary",
 	py: 1.5,
 	whiteSpace: "nowrap" as const,
@@ -79,7 +79,7 @@ function SetPill({ setIndex, blackGoals, whiteGoals }: { setIndex: number; black
 			<Typography
 				variant="caption"
 				color="text.secondary"
-				sx={{ fontWeight: 600, fontSize: "0.65rem", letterSpacing: "0.05em", lineHeight: 1 }}
+				sx={{ fontWeight: 600, typography: "micro", letterSpacing: "0.05em", lineHeight: 1 }}
 			>
 				Set {setIndex + 1}
 			</Typography>
@@ -129,7 +129,7 @@ function FinalOutcomeBadge({
 					variant="caption"
 					fontWeight="bold"
 					color="primary.main"
-					sx={{ fontSize: "0.65rem", textTransform: "uppercase", letterSpacing: "0.07em", lineHeight: 1 }}
+					sx={{ typography: "micro", textTransform: "uppercase", letterSpacing: "0.07em", lineHeight: 1 }}
 				>
 					{winnerName}
 				</Typography>
@@ -202,7 +202,7 @@ export default function MatchTabel({
 													label="Ne broji se"
 													color="warning"
 													variant="outlined"
-													sx={{ height: 18, fontSize: "0.65rem", fontWeight: "bold" }}
+													sx={{ height: 18, typography: "micro", fontWeight: "bold" }}
 												/>
 											</Box>
 										)}
@@ -244,7 +244,7 @@ export default function MatchTabel({
 											<Stack direction="row" spacing={0.5} alignItems="flex-start">
 												<InfoOutlinedIcon
 													sx={{
-														fontSize: "0.85rem",
+														typography: "body2",
 														color: "warning.main",
 														mt: 0.15,
 														flexShrink: 0,

@@ -41,11 +41,11 @@ function LandingIntroCard({
 						<Typography variant="body1">
 							Odigrani termini
 						</Typography>
-						<Typography variant="subtitle2">7</Typography>
+						<Typography variant="h4">7</Typography>
 					</Box> */}
 					<Box>
 						<Typography variant="body1">Posljednji termin</Typography>
-						<Typography variant="subtitle2">
+						<Typography variant="h4">
 							{matchDate ? dayjs(matchDate).locale("hr").format("DD.MM.YYYY.") : "-"}
 						</Typography>
 					</Box>

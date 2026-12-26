@@ -95,13 +95,14 @@ export default function SeasonAndAdminControls({
 						onClick={handleSeasonMenuOpen}
 						startIcon={
 							<FiberManualRecordIcon
-								sx={{ fontSize: "0.5rem !important", color: "success.main" }}
+								fontSize="small"
+								sx={{ color: "success.main" }}
 							/>
 						}
 						endIcon={
 							<KeyboardArrowDownIcon
+								fontSize="small"
 								sx={{
-									fontSize: "1rem !important",
 									transition: "transform 0.2s",
 									transform: seasonMenuOpen ? "rotate(180deg)" : "rotate(0deg)",
 								}}
@@ -111,7 +112,7 @@ export default function SeasonAndAdminControls({
 							color: "text.primary",
 							textTransform: "uppercase",
 							fontWeight: 500,
-							fontSize: "0.8rem",
+							typography: "caption",
 							letterSpacing: "0.06em",
 							borderRadius: (t) => t.radii.lg,
 							px: 1.5,
@@ -156,8 +157,8 @@ export default function SeasonAndAdminControls({
 									onClick={handleUserMenuOpen}
 									endIcon={
 										<KeyboardArrowDownIcon
+											fontSize="small"
 											sx={{
-												fontSize: "1rem !important",
 												transition: "transform 0.2s",
 												transform: userMenuOpen ? "rotate(180deg)" : "rotate(0deg)",
 											}}
@@ -167,7 +168,7 @@ export default function SeasonAndAdminControls({
 										color: "text.primary",
 										textTransform: "uppercase",
 										fontWeight: 500,
-										fontSize: "0.8rem",
+										typography: "caption",
 										letterSpacing: "0.06em",
 										borderRadius: (t) => t.radii.lg,
 										px: 1.5,
@@ -231,13 +232,13 @@ export default function SeasonAndAdminControls({
 							id="nav-login-btn"
 							component={Link}
 							to="/login"
-							endIcon={<LoginIcon sx={{ fontSize: "1rem !important" }} />}
+							endIcon={<LoginIcon fontSize="small" />}
 							sx={{
 								color: (theme) => theme.palette.background.default,
 								backgroundColor: "text.primary",
 								textTransform: "uppercase",
 								fontWeight: 600,
-								fontSize: "0.8rem",
+								typography: "caption",
 								letterSpacing: "0.06em",
 								borderRadius: (t) => t.radii.lg,
 								px: 2,

@@ -3,11 +3,7 @@ import {
 	Box,
 	Button,
 	Chip,
-	Dialog,
-	DialogActions,
-	DialogContent,
 	DialogContentText,
-	DialogTitle,
 	Fab,
 	Stack,
 	Typography,
@@ -22,6 +18,7 @@ import AddMatchModal from "../matches/AddMatchModal";
 import EditMatchModal from "../matches/EditMatchModal";
 import MatchTabel from "../matches/MatchTabel";
 import MatchesMobileCardList from "../matches/MatchesMobileCardList";
+import { AppDialog } from "../common/AppDialog";
 
 /**
  * Matches management tab for the Admin dashboard.
@@ -153,45 +150,44 @@ export default function AdminMatchesTab() {
 			)}
 
 			{deleteDialogOpen && (
-				<Dialog
+				<AppDialog
 					open={deleteDialogOpen}
 					onClose={() => {
 						setDeleteDialogOpen(false);
 						setDeletingMatchId(null);
 					}}
-					aria-labelledby="admin-delete-dialog-title"
-					aria-describedby="admin-delete-dialog-description"
+					title="Potvrda brisanja"
+					maxWidth="xs"
+					actions={
+						<>
+							<Button
+								onClick={() => {
+									setDeleteDialogOpen(false);
+									setDeletingMatchId(null);
+								}}
+							>
+								Odustani
+							</Button>
+							<Button
+								color="error"
+								autoFocus
+								onClick={() => {
+									if (deletingMatchId !== null) {
+										removeMatch({ matchId: deletingMatchId });
+									}
+									setDeleteDialogOpen(false);
+									setDeletingMatchId(null);
+								}}
+							>
+								Izbriši
+							</Button>
+						</>
+					}
 				>
-					<DialogTitle id="admin-delete-dialog-title">Potvrda brisanja</DialogTitle>
-					<DialogContent>
-						<DialogContentText id="admin-delete-dialog-description">
-							Jeste li sigurni da želite trajno izbrisati ovaj termin? Ova radnja se ne može poništiti.
-						</DialogContentText>
-					</DialogContent>
-					<DialogActions>
-						<Button
-							onClick={() => {
-								setDeleteDialogOpen(false);
-								setDeletingMatchId(null);
-							}}
-						>
-							Odustani
-						</Button>
-						<Button
-							color="error"
-							autoFocus
-							onClick={() => {
-								if (deletingMatchId !== null) {
-									removeMatch({ matchId: deletingMatchId });
-								}
-								setDeleteDialogOpen(false);
-								setDeletingMatchId(null);
-							}}
-						>
-							Izbriši
-						</Button>
-					</DialogActions>
-				</Dialog>
+					<DialogContentText id="admin-delete-dialog-description">
+						Jeste li sigurni da želite trajno izbrisati ovaj termin? Ova radnja se ne može poništiti.
+					</DialogContentText>
+				</AppDialog>
 			)}
 				</Stack>
 			</Box>

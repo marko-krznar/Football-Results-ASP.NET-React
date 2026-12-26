@@ -5,10 +5,6 @@ import {
 	Card,
 	CardContent,
 	CircularProgress,
-	Dialog,
-	DialogActions,
-	DialogContent,
-	DialogTitle,
 	IconButton,
 	Stack,
 	Table,
@@ -22,6 +18,7 @@ import {
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import AddIcon from "@mui/icons-material/Add";
+import { AppDialog } from "../common/AppDialog";
 import { useState } from "react";
 import {
 	useAddPlayerMutation,
@@ -208,67 +205,88 @@ export default function AdminPlayersTab() {
 			</Card>
 
 			{/* Edit Player Modal */}
-			<Dialog open={editModalOpen} onClose={handleCloseEditModal} maxWidth="xs" fullWidth>
-				<DialogTitle>Uredi igrača</DialogTitle>
-				<Box component="form" onSubmit={handleEditSubmit}>
-					<DialogContent>
-						{editError && (
-							<Alert severity="error" sx={{ mb: 2 }}>
-								{editError}
-							</Alert>
-						)}
-						<TextField
-							autoFocus
-							margin="dense"
-							label="Ime i prezime"
-							type="text"
-							fullWidth
-							value={editPlayerName}
-							onChange={(e) => setEditPlayerName(e.target.value)}
-							required
-						/>
-					</DialogContent>
-					<DialogActions>
+			<AppDialog
+				open={editModalOpen}
+				onClose={handleCloseEditModal}
+				title="Uredi igrača"
+				maxWidth="xs"
+				actions={
+					<>
 						<Button onClick={handleCloseEditModal} variant="outlined">
 							Odustani
 						</Button>
-						<Button type="submit" variant="contained" color="primary" disabled={isUpdating}>
+						<Button
+							type="submit"
+							form="edit-player-form"
+							variant="contained"
+							color="primary"
+							disabled={isUpdating}
+						>
 							{isUpdating ? <CircularProgress size={24} /> : "Spremi izmjene"}
 						</Button>
-					</DialogActions>
+					</>
+				}
+			>
+				<Box id="edit-player-form" component="form" onSubmit={handleEditSubmit}>
+					{editError && (
+						<Alert severity="error" sx={{ mb: 2 }}>
+							{editError}
+						</Alert>
+					)}
+					<TextField
+						autoFocus
+						margin="dense"
+						label="Ime i prezime"
+						type="text"
+						fullWidth
+						value={editPlayerName}
+						onChange={(e) => setEditPlayerName(e.target.value)}
+						required
+					/>
 				</Box>
-			</Dialog>
-			<Dialog open={addModalOpen} onClose={() => setAddModalOpen(false)} fullWidth maxWidth="xs">
-				<DialogTitle>Novi igrač</DialogTitle>
+			</AppDialog>
+			<AppDialog
+				open={addModalOpen}
+				onClose={() => setAddModalOpen(false)}
+				title="Novi igrač"
+				maxWidth="xs"
+				actions={
+					<>
+						<Button onClick={() => setAddModalOpen(false)} variant="outlined">
+							Odustani
+						</Button>
+						<Button
+							type="submit"
+							form="add-player-form"
+							variant="contained"
+							color="primary"
+							disabled={isAdding}
+						>
+							{isAdding ? <CircularProgress size={24} /> : "Dodaj igrača"}
+						</Button>
+					</>
+				}
+			>
 				<Box
+					id="add-player-form"
 					component="form"
 					onSubmit={async (e) => {
 						await handleAddSubmit(e);
 						setAddModalOpen(false);
 					}}
 				>
-					<DialogContent>
-						<TextField
-							autoFocus
-							margin="dense"
-							label="Ime i prezime igrača"
-							type="text"
-							fullWidth
-							value={newPlayerName}
-							onChange={(e) => setNewPlayerName(e.target.value)}
-							required
-						/>
-					</DialogContent>
-					<DialogActions>
-						<Button onClick={() => setAddModalOpen(false)} variant="outlined">
-							Odustani
-						</Button>
-						<Button type="submit" variant="contained" color="primary" disabled={isAdding}>
-							{isAdding ? <CircularProgress size={24} /> : "Dodaj igrača"}
-						</Button>
-					</DialogActions>
+					<TextField
+						autoFocus
+						margin="dense"
+						label="Ime i prezime igrača"
+						type="text"
+						fullWidth
+						value={newPlayerName}
+						onChange={(e) => setNewPlayerName(e.target.value)}
+						required
+					/>
 				</Box>
-			</Dialog>
+			</AppDialog>
 				</Stack>
 			</Box>
 		</Stack>

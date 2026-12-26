@@ -5,11 +5,7 @@ import {
 	Card,
 	CardContent,
 	CircularProgress,
-	Dialog,
-	DialogActions,
-	DialogContent,
 	DialogContentText,
-	DialogTitle,
 	FormControl,
 	FormControlLabel,
 	FormLabel,
@@ -25,6 +21,7 @@ import {
 	TableRow,
 	Typography,
 } from "@mui/material";
+import { AppDialog } from "../common/AppDialog";
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -246,97 +243,107 @@ export default function AdminSeasonsTab() {
 				</Card>
 			</Box>
 
-			<Dialog open={formModalOpen} onClose={handleCloseForm} fullWidth maxWidth="xs">
-				<DialogTitle>{editingSeason ? "Uredi sezonu" : "Nova sezona"}</DialogTitle>
-				<Box component="form" onSubmit={handleSubmit}>
-					<DialogContent>
-						<LocalizationProvider dateAdapter={AdapterDayjs}>
-							<Stack spacing={3} sx={{ pt: 1 }}>
-								{formError && <Alert severity="error">{formError}</Alert>}
-
-								<DatePicker
-									label="Godina"
-									views={["year"]}
-									value={yearVal}
-									onChange={(val) => setYearVal(val)}
-									slotProps={{ textField: { required: true, fullWidth: true } }}
-								/>
-
-								<FormControl>
-									<FormLabel id="season-type-label">Tip sezone</FormLabel>
-									<RadioGroup
-										row
-										aria-labelledby="season-type-label"
-										value={type}
-										onChange={(e) => setType(e.target.value)}
-									>
-										<FormControlLabel value="Spring" control={<Radio />} label="Proljeće" />
-										<FormControlLabel value="Autumn" control={<Radio />} label="Jesen" />
-									</RadioGroup>
-								</FormControl>
-
-								<DatePicker
-									label="Datum početka"
-									value={startDate}
-									onChange={(val) => setStartDate(val)}
-									slotProps={{ textField: { required: true, fullWidth: true } }}
-								/>
-
-								<DatePicker
-									label="Datum završetka"
-									value={endDate}
-									onChange={(val) => setEndDate(val)}
-									slotProps={{ textField: { required: true, fullWidth: true } }}
-								/>
-							</Stack>
-						</LocalizationProvider>
-					</DialogContent>
-					<DialogActions>
+			<AppDialog
+				open={formModalOpen}
+				onClose={handleCloseForm}
+				title={editingSeason ? "Uredi sezonu" : "Nova sezona"}
+				maxWidth="xs"
+				actions={
+					<>
 						<Button onClick={handleCloseForm} variant="outlined">
 							Odustani
 						</Button>
-						<Button type="submit" variant="contained" color="primary" disabled={isSaving}>
+						<Button
+							type="submit"
+							form="season-form"
+							variant="contained"
+							color="primary"
+							disabled={isSaving}
+						>
 							{isSaving ? <CircularProgress size={24} /> : "Spremi sezonu"}
 						</Button>
-					</DialogActions>
-				</Box>
-			</Dialog>
+					</>
+				}
+			>
+				<Box id="season-form" component="form" onSubmit={handleSubmit}>
+					<LocalizationProvider dateAdapter={AdapterDayjs}>
+						<Stack spacing={3} sx={{ pt: 1 }}>
+							{formError && <Alert severity="error">{formError}</Alert>}
 
-			<Dialog
+							<DatePicker
+								label="Godina"
+								views={["year"]}
+								value={yearVal}
+								onChange={(val) => setYearVal(val)}
+								slotProps={{ textField: { required: true, fullWidth: true } }}
+							/>
+
+							<FormControl>
+								<FormLabel id="season-type-label">Tip sezone</FormLabel>
+								<RadioGroup
+									row
+									aria-labelledby="season-type-label"
+									value={type}
+									onChange={(e) => setType(e.target.value)}
+								>
+									<FormControlLabel value="Spring" control={<Radio />} label="Proljeće" />
+									<FormControlLabel value="Autumn" control={<Radio />} label="Jesen" />
+								</RadioGroup>
+							</FormControl>
+
+							<DatePicker
+								label="Datum početka"
+								value={startDate}
+								onChange={(val) => setStartDate(val)}
+								slotProps={{ textField: { required: true, fullWidth: true } }}
+							/>
+
+							<DatePicker
+								label="Datum završetka"
+								value={endDate}
+								onChange={(val) => setEndDate(val)}
+								slotProps={{ textField: { required: true, fullWidth: true } }}
+							/>
+						</Stack>
+					</LocalizationProvider>
+				</Box>
+			</AppDialog>
+
+			<AppDialog
 				open={deleteDialogOpen}
 				onClose={() => {
 					setDeleteDialogOpen(false);
 					setDeletingSeason(null);
 				}}
-				aria-labelledby="delete-season-dialog-title"
+				title="Potvrda brisanja"
+				maxWidth="xs"
+				actions={
+					<>
+						<Button
+							onClick={() => {
+								setDeleteDialogOpen(false);
+								setDeletingSeason(null);
+							}}
+							variant="outlined"
+						>
+							Odustani
+						</Button>
+						<Button
+							onClick={handleConfirmDelete}
+							color="error"
+							variant="contained"
+							disabled={isDeleting}
+						>
+							{isDeleting ? <CircularProgress size={24} /> : "Izbriši"}
+						</Button>
+					</>
+				}
 			>
-				<DialogTitle id="delete-season-dialog-title">Potvrda brisanja</DialogTitle>
-				<DialogContent>
-					<DialogContentText>
-						Jeste li sigurni da želite trajno izbrisati sezonu{" "}
-						<strong>{deletingSeason?.name}</strong>? Ova radnja se ne može poništiti.
-					</DialogContentText>
-				</DialogContent>
-				<DialogActions>
-					<Button
-						onClick={() => {
-							setDeleteDialogOpen(false);
-							setDeletingSeason(null);
-						}}
-						variant="outlined"
-					>
-						Odustani
-					</Button>
-					<Button
-						onClick={handleConfirmDelete}
-						color="error"
-						variant="contained"
-						disabled={isDeleting}
-					>
-						{isDeleting ? <CircularProgress size={24} /> : "Izbriši"}
-					</Button>
-				</DialogActions>
-			</Dialog>
+				<DialogContentText>
+					Jeste li sigurni da želite trajno izbrisati sezonu{" "}
+					<strong>{deletingSeason?.name}</strong>? Ova radnja se ne može poništiti.
+				</DialogContentText>
+			</AppDialog>
 		</Stack>
 	);
 }

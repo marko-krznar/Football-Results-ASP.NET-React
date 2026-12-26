@@ -1,11 +1,5 @@
-import {
-	Dialog,
-	DialogTitle,
-	DialogContent,
-	DialogContentText,
-	DialogActions,
-	Button,
-} from "@mui/material";
+import { DialogContentText, Button } from "@mui/material";
+import { AppDialog } from "../common/AppDialog";
 
 interface LogoutModalProps {
 	open: boolean;
@@ -15,32 +9,25 @@ interface LogoutModalProps {
 
 export default function LogoutModal({ open, onClose, onConfirm }: LogoutModalProps) {
 	return (
-		<Dialog
+		<AppDialog
 			open={open}
 			onClose={onClose}
-			slotProps={{
-				paper: {
-					sx: {
-						p: 1,
-						minWidth: { xs: "90%", sm: 380 },
-					},
-				},
-			}}
+			title="Odjava"
+			maxWidth="xs"
+			actions={
+				<>
+					<Button onClick={onClose} sx={{ color: "text.secondary" }}>
+						Odustani
+					</Button>
+					<Button onClick={onConfirm} color="error" variant="contained">
+						Odjavi se
+					</Button>
+				</>
+			}
 		>
-			<DialogTitle sx={{ fontWeight: 600 }}>Odjava</DialogTitle>
-			<DialogContent>
-				<DialogContentText sx={{ color: "text.secondary" }}>
-					Jeste li sigurni da se želite odjaviti?
-				</DialogContentText>
-			</DialogContent>
-			<DialogActions sx={{ px: 3, pb: 2 }}>
-				<Button onClick={onClose} sx={{ color: "text.secondary" }}>
-					Odustani
-				</Button>
-				<Button onClick={onConfirm} color="error" variant="contained">
-					Odjavi se
-				</Button>
-			</DialogActions>
-		</Dialog>
+			<DialogContentText sx={{ color: "text.secondary" }}>
+				Jeste li sigurni da se želite odjaviti?
+			</DialogContentText>
+		</AppDialog>
 	);
 }
