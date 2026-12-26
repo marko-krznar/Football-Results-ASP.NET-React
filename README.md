@@ -77,3 +77,23 @@ Render auto-deploys on every push to `main` — after GitHub Actions CI has alre
 | **Frontend** | React 19, Vite 7, TypeScript 5, MUI 7, Redux Toolkit, Sass   |
 | **Backend**  | ASP.NET Core 10, Entity Framework Core 10, PostgreSQL, Serilog |
 | **CI/CD**    | GitHub Actions, Render                                        |
+
+## Design system
+
+Velocity Dark theme (`frontend/src/theme.ts`):
+
+1. **No borders on surfaces**: separate with tonal shifts (`surface.*`), not `border` + `divider`.
+2. **No hardcoded colours, radii or font sizes**: use theme tokens or typography variants.
+3. **No `!important`**.
+4. **Keep behaviour unchanged** during styling refactors.
+
+| Category | Tokens / Variants |
+|---|---|
+| Surfaces | `palette.surface.{lowest,low,main,high,highest,bright}` |
+| Radii | `theme.radii.{md,lg,card,container,pill}` |
+| Typography | `h1`–`h6`, `subtitle1`–`2`, `body1`–`2`, `caption`, `overline`, `micro` (`0.7rem`) |
+| Spacing | `theme.customSpacing.{1,4,6,8,12,16}` (layout rem) / `theme.spacing()` (8px steps) |
+
+- **`Card` vs `SurfaceCard`**: use `<Card>` for content cards; use `SurfaceCard` (`interactive?: boolean`) for non-Card tonal containers or when `level` is needed.
+- **`AppDialog`**: shared dialog wrapper using `MuiDialog` overrides.
+- **`StatusChip`**: pill status indicator with optional `active` glow.
