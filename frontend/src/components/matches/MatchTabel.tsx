@@ -70,7 +70,7 @@ function SetPill({ setIndex, blackGoals, whiteGoals }: { setIndex: number; black
 				alignItems: "center",
 				px: 1.25,
 				py: 0.5,
-				borderRadius: 1.5,
+				borderRadius: (t) => t.radii.card,
 				backgroundColor: "surface.highest",
 				minWidth: 60,
 				gap: 0.25,
@@ -115,7 +115,7 @@ function FinalOutcomeBadge({
 				gap: 0.5,
 				px: 2,
 				py: 1,
-				borderRadius: 2,
+				borderRadius: (t) => t.radii.card,
 				border: `1px solid ${theme.palette.divider}`,
 				backgroundColor: theme.palette.background.paper,
 				minWidth: 72,
@@ -299,7 +299,7 @@ export default function MatchTabel({
 									<TableCell sx={{ py: 2 }}>
 										<Stack direction="row" spacing={0.5}>
 											<IconButton
-												sx={{ borderRadius: 1, background: theme.palette.divider }}
+												sx={{ borderRadius: theme.radii.md, background: theme.palette.divider }}
 												aria-label="edit"
 												size="small"
 												onClick={() => {
@@ -310,7 +310,7 @@ export default function MatchTabel({
 												<EditIcon fontSize="inherit" />
 											</IconButton>
 											<IconButton
-												sx={{ borderRadius: 1, background: theme.palette.divider }}
+												sx={{ borderRadius: theme.radii.md, background: theme.palette.divider }}
 												aria-label="delete"
 												size="small"
 												onClick={() => {

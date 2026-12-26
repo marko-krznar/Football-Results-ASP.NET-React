@@ -13,7 +13,7 @@ function LogoIconBox({ children }: { children: React.ReactNode }) {
 			sx={{
 				width: { xs: 38, sm: 44 },
 				height: { xs: 38, sm: 44 },
-				borderRadius: "10px",
+				borderRadius: (t) => t.radii.md,
 				backgroundColor: "rgba(255,255,255,0.07)",
 				border: (theme) => `1px solid ${theme.palette.divider}`,
 				display: "flex",

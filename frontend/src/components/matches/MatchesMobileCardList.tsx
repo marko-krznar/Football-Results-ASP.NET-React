@@ -107,7 +107,7 @@ function TeamRosterBox({
 			<Box
 				sx={{
 					p: 1.5,
-					borderRadius: 2,
+					borderRadius: (t) => t.radii.card,
 					backgroundColor: "action.hover",
 					}}
 			>
@@ -144,7 +144,7 @@ export default function MatchesMobileCardList({
 						variant="outlined"
 						sx={{
 							width: "100%",
-							borderRadius: 3,
+							borderRadius: (t) => t.radii.container,
 							p: "16px !important",
 							backgroundColor: isUncounted ? "action.hover" : "background.paper",
 							borderColor: isUncounted ? "warning.main" : "divider",
@@ -190,7 +190,7 @@ export default function MatchesMobileCardList({
 											aria-label="edit"
 											sx={{
 												backgroundColor: "action.hover",
-												borderRadius: 1.5,
+												borderRadius: (t) => t.radii.card,
 												p: 0.8,
 												}}
 											onClick={() => {
@@ -205,7 +205,7 @@ export default function MatchesMobileCardList({
 											aria-label="delete"
 											sx={{
 												backgroundColor: "action.hover",
-												borderRadius: 1.5,
+												borderRadius: (t) => t.radii.card,
 												p: 0.8,
 												borderColor: "error.main",
 											}}
@@ -228,7 +228,7 @@ export default function MatchesMobileCardList({
 										alignItems: "center",
 										gap: 1,
 										p: 1.2,
-										borderRadius: 2,
+										borderRadius: (t) => t.radii.card,
 										backgroundColor: "background.paper",
 										}}
 								>
@@ -260,7 +260,7 @@ export default function MatchesMobileCardList({
 									<Box
 										sx={{
 											backgroundColor: "action.selected",
-											borderRadius: 1,
+											borderRadius: (t) => t.radii.md,
 											px: 1,
 											py: 0.3,
 										}}
@@ -317,7 +317,7 @@ export default function MatchesMobileCardList({
 													gap: 0.75,
 													px: 1.5,
 													py: 0.75,
-													borderRadius: 2,
+													borderRadius: (t) => t.radii.card,
 													backgroundColor: "action.hover",
 													}}
 											>

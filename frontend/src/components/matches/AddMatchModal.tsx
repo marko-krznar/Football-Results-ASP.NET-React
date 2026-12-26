@@ -229,7 +229,7 @@ export default function AddMatchModal({ open, onClose }: AddMatchProps) {
 						slotProps={{ textField: { required: true, fullWidth: true } }}
 					/>
 
-					<Box sx={{ p: 1.5, borderRadius: 2, backgroundColor: "action.hover" }}>
+					<Box sx={{ p: 1.5, borderRadius: (t) => t.radii.card, backgroundColor: "action.hover" }}>
 						<FormControlLabel
 							control={
 								<Checkbox

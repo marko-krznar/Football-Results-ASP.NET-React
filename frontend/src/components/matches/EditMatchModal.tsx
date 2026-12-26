@@ -170,7 +170,7 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 						slotProps={{ inputLabel: { shrink: true } }}
 					/>
 
-					<Box sx={{ p: 1.5, borderRadius: 2, backgroundColor: "action.hover" }}>
+					<Box sx={{ p: 1.5, borderRadius: (t) => t.radii.card, backgroundColor: "action.hover" }}>
 						<FormControlLabel
 							control={
 								<Checkbox

@@ -63,7 +63,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								backgroundColor: "info.main",
 								color: "info.contrastText",
 								fontWeight: 700,
-								borderRadius: "16px",
 								px: 0.5,
 							}}
 						/>
@@ -76,7 +75,6 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								backgroundColor: "action.hover",
 								color: "text.secondary",
 								fontWeight: 600,
-								borderRadius: "16px",
 								px: 0.5,
 							}}
 						/>
@@ -88,7 +86,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 			<Box
 				sx={{
 					backgroundColor: "action.hover",
-					borderRadius: 1,
+					borderRadius: (t) => t.radii.md,
 					p: 2,
 					display: "flex",
 					alignItems: "center",
@@ -127,7 +125,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 1,
+						borderRadius: (t) => t.radii.md,
 						p: 2,
 					}}
 				>
@@ -158,7 +156,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 1,
+						borderRadius: (t) => t.radii.md,
 						p: 2,
 					}}
 				>
@@ -213,7 +211,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 1,
+						borderRadius: (t) => t.radii.md,
 						p: 2,
 					}}
 				>
@@ -251,7 +249,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 								value={progressPct}
 								sx={{
 									height: 4,
-									borderRadius: 2,
+									borderRadius: (t) => t.radii.pill,
 									mt: 0.75,
 									backgroundColor: "action.focus",
 									"& .MuiLinearProgress-bar": {
@@ -266,7 +264,7 @@ export default function SeasonCard({ season, isActive, stats }: SeasonCardProps)
 				<Box
 					sx={{
 						backgroundColor: "action.hover",
-						borderRadius: 1,
+						borderRadius: (t) => t.radii.md,
 						p: 2,
 						display: "flex",
 						alignItems: "center",

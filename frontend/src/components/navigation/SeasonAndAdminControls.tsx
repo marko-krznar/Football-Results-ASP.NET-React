@@ -113,7 +113,7 @@ export default function SeasonAndAdminControls({
 							fontWeight: 500,
 							fontSize: "0.8rem",
 							letterSpacing: "0.06em",
-							borderRadius: "20px",
+							borderRadius: (t) => t.radii.lg,
 							px: 1.5,
 							py: 0.75,
 							"&:hover": { backgroundColor: "rgba(255,255,255,0.06)" },
@@ -128,7 +128,7 @@ export default function SeasonAndAdminControls({
 						onClose={handleSeasonMenuClose}
 						slotProps={{
 							paper: {
-								sx: { mt: 0.5, borderRadius: "12px", minWidth: 160 },
+								sx: { mt: 0.5, borderRadius: (t) => t.radii.md, minWidth: 160 },
 							},
 						}}
 					>
@@ -169,7 +169,7 @@ export default function SeasonAndAdminControls({
 										fontWeight: 500,
 										fontSize: "0.8rem",
 										letterSpacing: "0.06em",
-										borderRadius: "20px",
+										borderRadius: (t) => t.radii.lg,
 										px: 1.5,
 										py: 0.75,
 										"&:hover": { backgroundColor: "rgba(255,255,255,0.06)" },
@@ -186,7 +186,7 @@ export default function SeasonAndAdminControls({
 								onClose={handleUserMenuClose}
 								slotProps={{
 									paper: {
-										sx: { mt: 0.5, borderRadius: "12px", minWidth: 160 },
+										sx: { mt: 0.5, borderRadius: (t) => t.radii.md, minWidth: 160 },
 									},
 								}}
 							>
@@ -239,7 +239,7 @@ export default function SeasonAndAdminControls({
 								fontWeight: 600,
 								fontSize: "0.8rem",
 								letterSpacing: "0.06em",
-								borderRadius: "20px",
+								borderRadius: (t) => t.radii.lg,
 								px: 2,
 								py: 0.75,
 								"&:hover": {

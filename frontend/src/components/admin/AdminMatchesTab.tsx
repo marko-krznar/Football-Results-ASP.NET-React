@@ -83,7 +83,7 @@ export default function AdminMatchesTab() {
 					onClick={() => setAddModalOpen(true)}
 					sx={{
 						display: { xs: "none", sm: "inline-flex" },
-						borderRadius: "20px",
+						borderRadius: (t) => t.radii.lg,
 						px: 2.5,
 						py: 1,
 						fontWeight: 600,

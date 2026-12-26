@@ -144,7 +144,7 @@ export default function Admin() {
 									sx={{
 										width: { xs: 36, sm: 42 },
 										height: { xs: 36, sm: 42 },
-										borderRadius: "12px",
+										borderRadius: (t) => t.radii.md,
 										backgroundColor: "rgba(25, 118, 210, 0.14)",
 										display: "flex",
 										alignItems: "center",
@@ -222,7 +222,7 @@ export default function Admin() {
 											fontWeight: 500,
 											fontSize: "0.8rem",
 											letterSpacing: "0.06em",
-											borderRadius: "20px",
+											borderRadius: (t) => t.radii.lg,
 											px: 1.5,
 											py: 0.75,
 											backgroundColor: "action.hover",
@@ -239,7 +239,7 @@ export default function Admin() {
 											paper: {
 												sx: {
 													mt: 0.5,
-													borderRadius: "12px",
+													borderRadius: (t) => t.radii.md,
 													minWidth: 160,
 												},
 											},
@@ -271,7 +271,7 @@ export default function Admin() {
 										sx={{
 											px: 1.5,
 											py: 0.5,
-											borderRadius: "20px",
+											borderRadius: (t) => t.radii.lg,
 											backgroundColor: "action.hover",
 										}}
 									>
@@ -314,7 +314,7 @@ export default function Admin() {
 								sx={{
 									textTransform: "none",
 									color: "text.secondary",
-									borderRadius: "20px",
+									borderRadius: (t) => t.radii.lg,
 									px: 1.5,
 									py: 0.65,
 									fontWeight: 500,
@@ -385,7 +385,7 @@ export default function Admin() {
 													onClick={() => handleTabChange(item.id)}
 													sx={{
 														mx: 1,
-														borderRadius: "12px",
+														borderRadius: (t) => t.radii.md,
 														py: 1.25,
 														px: 1.5,
 														transition: "all 0.15s ease",
@@ -436,7 +436,7 @@ export default function Admin() {
 								<ListItemButton
 									onClick={() => setLogoutModalOpen(true)}
 									sx={{
-										borderRadius: "12px",
+										borderRadius: (t) => t.radii.md,
 										py: 1,
 										color: "error.main",
 										"&:hover": {

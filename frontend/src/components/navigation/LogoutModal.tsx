@@ -21,7 +21,6 @@ export default function LogoutModal({ open, onClose, onConfirm }: LogoutModalPro
 			slotProps={{
 				paper: {
 					sx: {
-						borderRadius: "16px",
 						p: 1,
 						minWidth: { xs: "90%", sm: 380 },
 					},

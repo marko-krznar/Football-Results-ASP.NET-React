@@ -32,7 +32,7 @@ export default function MainNav() {
 							textTransform: "uppercase",
 							fontSize: "0.8rem",
 							letterSpacing: "0.06em",
-							borderRadius: "20px",
+							borderRadius: (t) => t.radii.lg,
 							px: 2,
 							py: 0.75,
 							border: active

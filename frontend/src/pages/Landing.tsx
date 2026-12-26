@@ -86,7 +86,7 @@ export default function Landing() {
 						icon={<InfoOutlinedIcon />}
 						sx={{
 							width: "100%",
-							borderRadius: 2,
+							borderRadius: (t) => t.radii.card,
 							border: 1,
 							borderColor: "warning.main",
 							backgroundColor: "background.paper",
