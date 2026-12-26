@@ -36,6 +36,10 @@ declare module "@mui/material/styles" {
 		outlineVariant?: string;
 	}
 
+	/**
+	 * Velocity layout spacing scale in rem.
+	 * Use `theme.spacing()` for fine-grained 8px steps.
+	 */
 	interface CustomSpacing {
 		1: string;
 		4: string;
