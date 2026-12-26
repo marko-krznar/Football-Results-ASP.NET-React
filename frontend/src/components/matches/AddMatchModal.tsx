@@ -1,3 +1,4 @@
+import { AppDialog } from "../common/AppDialog";
 import {
 	Alert,
 	Box,
@@ -8,15 +9,11 @@ import {
 	Stack,
 	TextField,
 	Typography,
-	Dialog,
-	DialogTitle,
-	DialogContent,
-	DialogActions,
+
 	Checkbox,
 	FormControlLabel,
 	MenuItem,
-	useMediaQuery,
-	useTheme,
+
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -44,8 +41,8 @@ interface AddMatchProps {
 }
 
 export default function AddMatchModal({ open, onClose }: AddMatchProps) {
-	const theme = useTheme();
-	const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+
 	const { data: seasonsList, isLoading: seasonsLoading } = useGetSeasonsQuery();
 	const { data: teamsList, isLoading: teamsLoading } = useGetTeamsQuery();
 	const [addMatchWithDetails, { isLoading: isSaving }] = useAddMatchWithDetailsMutation();
@@ -185,18 +182,32 @@ export default function AddMatchModal({ open, onClose }: AddMatchProps) {
 	};
 
 	return (
-		<Dialog open={open} onClose={onClose} maxWidth="md" fullWidth fullScreen={isMobile}>
-			<DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", pr: 2 }}>
-				<Typography variant="h5" sx={{ fontWeight: "bold" }}>
-					Dodaj utakmicu
-				</Typography>
-				<IconButton onClick={onClose} aria-label="Zatvori">
-					<CloseIcon />
-				</IconButton>
-			</DialogTitle>
-
-			<DialogContent dividers>
-				<Stack spacing={3}>
+		<AppDialog
+			open={open}
+			onClose={onClose}
+			title={
+				<Stack direction="row" justifyContent="space-between" alignItems="center">
+					<Typography variant="h5" sx={{ fontWeight: "bold" }}>
+						Dodaj utakmicu
+					</Typography>
+					<IconButton onClick={onClose} aria-label="Zatvori">
+						<CloseIcon />
+					</IconButton>
+				</Stack>
+			}
+			maxWidth="md"
+			actions={
+				<>
+					<Button onClick={onClose} variant="outlined">
+						Odustani
+					</Button>
+					<Button variant="contained" color="primary" disabled={isSaving} onClick={handleSubmit}>
+						{isSaving ? <CircularProgress size={24} /> : "Spremi utakmicu"}
+					</Button>
+				</>
+			}
+		>
+			<Stack spacing={3}>
 					{successMsg && <Alert severity="success">{successMsg}</Alert>}
 					{formError && <Alert severity="error">{formError}</Alert>}
 
@@ -434,16 +445,6 @@ export default function AddMatchModal({ open, onClose }: AddMatchProps) {
 						</Box>
 					</Stack>
 				</Stack>
-			</DialogContent>
-
-			<DialogActions sx={{ p: 2 }}>
-				<Button onClick={onClose} variant="outlined">
-					Odustani
-				</Button>
-				<Button variant="contained" color="primary" disabled={isSaving} onClick={handleSubmit}>
-					{isSaving ? <CircularProgress size={24} /> : "Spremi utakmicu"}
-				</Button>
-			</DialogActions>
-		</Dialog>
+		</AppDialog>
 	);
 }

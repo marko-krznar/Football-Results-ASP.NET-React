@@ -1,3 +1,4 @@
+import { AppDialog } from "../common/AppDialog";
 import {
 	Alert,
 	Box,
@@ -7,14 +8,10 @@ import {
 	Stack,
 	TextField,
 	Typography,
-	Dialog,
-	DialogTitle,
-	DialogContent,
-	DialogActions,
+
 	Checkbox,
 	FormControlLabel,
-	useMediaQuery,
-	useTheme,
+
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -37,8 +34,8 @@ interface EditMatchModalProps {
 }
 
 export default function EditMatchModal({ open, matchId, onClose }: EditMatchModalProps) {
-	const theme = useTheme();
-	const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+
 	const { data: match } = useGetMatchByIdQuery(matchId ?? 0, { skip: !matchId });
 	const { data: setsData, refetch: refetchSets } = useGetSetsQuery(matchId ?? 0, { skip: !matchId });
 	const { data: matchPlayers, refetch: refetchMatchPlayers } = useGetMatchPlayersQuery(matchId ?? 0, { skip: !matchId });
@@ -149,10 +146,30 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 		}
 	};
 	return (
-		<Dialog open={open} onClose={onClose} maxWidth="md" fullWidth fullScreen={isMobile}>
-			<DialogTitle>Uredi utakmicu</DialogTitle>
-			<DialogContent dividers>
-				<Stack spacing={3}>
+		<AppDialog
+			open={open}
+			onClose={onClose}
+			title="Uredi utakmicu"
+			maxWidth="md"
+			actions={
+				<Stack sx={{ width: "100%", gap: 1 }}>
+					{formError && (
+						<Alert severity="error" onClose={() => setFormError("")}>
+							{formError}
+						</Alert>
+					)}
+					<Stack direction="row" justifyContent="flex-end" spacing={1}>
+						<Button onClick={onClose} color="inherit">
+							Odustani
+						</Button>
+						<Button variant="contained" color="primary" onClick={handleSaveChanges}>
+							Spremi promjene
+						</Button>
+					</Stack>
+				</Stack>
+			}
+		>
+			<Stack spacing={3}>
 					<TextField
 						label="Sezona"
 						value={match?.seasonName ?? ""}
@@ -331,22 +348,6 @@ export default function EditMatchModal({ open, matchId, onClose }: EditMatchModa
 						</Box>
 					</Stack>
 				</Stack>
-			</DialogContent>
-			<DialogActions sx={{ flexDirection: "column", alignItems: "stretch", gap: 1 }}>
-				{formError && (
-					<Alert severity="error" onClose={() => setFormError("")}>
-						{formError}
-					</Alert>
-				)}
-				<Stack direction="row" justifyContent="flex-end" spacing={1}>
-					<Button onClick={onClose} color="inherit">
-						Odustani
-					</Button>
-					<Button variant="contained" color="primary" onClick={handleSaveChanges}>
-						Spremi promjene
-					</Button>
-				</Stack>
-			</DialogActions>
-		</Dialog>
+		</AppDialog>
 	);
 }
