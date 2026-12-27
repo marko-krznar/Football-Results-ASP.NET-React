@@ -1,6 +1,9 @@
-import { Box, Card, CardContent, Chip, Divider, Typography } from "@mui/material";
+import { useState } from "react";
+import { Box, Button, Card, CardContent, Chip, Divider, Typography } from "@mui/material";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
 import dayjs from "dayjs";
 import "dayjs/locale/hr";
+import RulesDialog from "./RulesDialog";
 
 function LandingIntroCard({
 	matchDate,
@@ -11,6 +14,8 @@ function LandingIntroCard({
 	season: string;
 	isFriendly?: boolean;
 }) {
+	const [rulesOpen, setRulesOpen] = useState(false);
+
 	return (
 		<Card
 			sx={{
@@ -58,8 +63,17 @@ function LandingIntroCard({
 							sx={{ fontWeight: "bold" }}
 						/>
 					)}
+					<Button
+						variant="text"
+						startIcon={<MenuBookIcon />}
+						onClick={() => setRulesOpen(true)}
+						sx={{ ml: "auto" }}
+					>
+						Propozicije lige
+					</Button>
 				</Box>
 			</CardContent>
+			<RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} />
 		</Card>
 	);
 }
